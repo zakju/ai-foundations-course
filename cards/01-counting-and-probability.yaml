@@ -48,7 +48,7 @@ notes:
 
   - id: u01-birthday-bound
     type: fact
-    text: 'Birthday bound: drawing at random from N values, a repeat becomes likely after about {{c1::\(\sqrt{N}\)}} draws, so a b-bit hash has collisions after about {{c2::\(2^{b/2}\)}} inputs.'
+    text: 'Birthday bound: drawing at random from N values, a repeat becomes a real risk after about {{c1::\(\sqrt{N}\)}} draws (50% at about \(1.18\sqrt{N}\)), so a b-bit hash has collisions after about {{c2::\(2^{b/2}\)}} inputs.'
     extra: 23 people already give a 50.7% chance of a shared birthday.
     source: 18.05 reading 2 (birthday problem); hash application is a standard result
     tags: [security]

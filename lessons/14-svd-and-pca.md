@@ -89,7 +89,7 @@ t = rng.normal(size=500)
 X = np.column_stack([t, 2 * t, -t]) + rng.normal(0, 0.1, (500, 3))   # 3 features, really 1 direction
 Xc = X - X.mean(axis=0)
 U, S, Vt = np.linalg.svd(Xc, full_matrices=False)
-print(S**2 / (S**2).sum())    # about [0.998, 0.001, 0.001]: one direction explains almost everything
+print(S**2 / (S**2).sum())    # about [0.997, 0.002, 0.001]: one direction explains almost everything
 print(Vt[0])                  # close to ±(1, 2, -1) / √6
 ```
 

@@ -163,7 +163,7 @@ print(hits / trials)   # about 0.51
 
 ## Back to the question
 
-Session IDs are birthdays with $N = 2^{32} \approx 4.3$ billion "days". The birthday reasoning gives a useful rule: **a repeat becomes likely after about $\sqrt{N}$ draws.** Here $\sqrt{2^{32}} = 2^{16} = 65{,}536$. With 100,000 sessions, well past that, a collision is **more likely than not** (the exact chance is about 69%).
+Session IDs are birthdays with $N = 2^{32} \approx 4.3$ billion "days". The birthday reasoning gives a useful rule: **repeats become a real risk after about $\sqrt{N}$ draws** (the chance reaches 50% at about $1.18\sqrt{N}$). Here $\sqrt{2^{32}} = 2^{16} = 65{,}536$. With 100,000 sessions, well past that, a collision is **more likely than not** (the exact chance is about 69%).
 
 This is the **birthday bound**, and it's why a $b$-bit hash or ID gives only about $b/2$ bits of collision resistance. Security-sensitive IDs use 128 bits or more, so that $\sqrt{N} = 2^{64}$ is out of reach.
 
@@ -180,7 +180,7 @@ This is the **birthday bound**, and it's why a $b$-bit hash or ID gives only abo
 > - "At least one" → use the complement
 > - $P(A \cup B) = P(A) + P(B) - P(A \cap B)$
 > - Independent: $P(A \cap B) = P(A)P(B)$. Disjoint is not the same as independent.
-> - Birthday bound: collisions become likely after about $\sqrt{N}$ draws from $N$ values
+> - Birthday bound: collisions become a real risk after about $\sqrt{N}$ draws from $N$ values (50% at about $1.18\sqrt{N}$)
 
 ## Common traps
 

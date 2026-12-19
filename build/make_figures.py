@@ -217,12 +217,13 @@ def p_value():
     for side in (1, -1):
         m = side * x >= 1.96
         ax.fill_between(x[m], normal_pdf(x[m]), color=ORANGE, alpha=0.35)
-    m = x >= 2.3
-    ax.fill_between(x[m], normal_pdf(x[m]), color=RED, alpha=0.6)
+    for side in (1, -1):
+        m = side * x >= 2.3
+        ax.fill_between(x[m], normal_pdf(x[m]), color=RED, alpha=0.6)
     ax.axvline(2.3, color=RED)
     ax.text(2.35, 0.2, "observed z = 2.3", color=RED)
     ax.text(-3.9, 0.13, "rejection region\n|z| > 1.96 (α = 0.05)", color=ORANGE)
-    ax.annotate("one-sided p-value\n= P(Z ≥ 2.3) ≈ 0.011", (2.6, 0.01), (2.7, 0.1),
+    ax.annotate("two-sided p-value\n= 2 × P(Z ≥ 2.3) ≈ 0.021", (2.6, 0.01), (2.7, 0.1),
                 arrowprops=dict(arrowstyle="->", color=RED), color=RED)
     ax.set_title("Null distribution of the test statistic (H₀ true)")
     ax.set_yticks([])

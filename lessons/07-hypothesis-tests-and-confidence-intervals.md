@@ -24,9 +24,9 @@ A hypothesis test works like an argument by contradiction, or like a courtroom: 
 
 **Decision:** if $p \le \alpha$, reject $H_0$ ("statistically significant"). Otherwise, don't reject it.
 
-![Standard normal null distribution with two-sided rejection region beyond ±1.96 and the one-sided p-value for z = 2.3 shaded](images/p-value.svg)
+![Standard normal null distribution with two-sided rejection region beyond ±1.96 and the two-sided p-value for z = 2.3 shaded beyond ±2.3](images/p-value.svg)
 
-The curve shows what $z$ would look like if $H_0$ were true. The orange tails beyond ±1.96 hold 5% of the area: the **rejection region** at $\alpha = 0.05$. The observed $z$ falls inside it.
+The curve shows what $z$ would look like if $H_0$ were true. The orange tails beyond ±1.96 hold 5% of the area: the **rejection region** at $\alpha = 0.05$. The observed $z$ falls inside it, and the red slivers beyond ±2.3 add up to the two-sided p-value.
 
 ### Worked through
 

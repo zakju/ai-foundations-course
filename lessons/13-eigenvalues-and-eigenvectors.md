@@ -99,7 +99,7 @@ Every step amplifies the dominant direction more than the others, so $\mathbf{x}
 
 A **Markov chain** is a system that hops between states with fixed probabilities. Put them in a **transition matrix** $P$, where row $i$ lists the chances of moving from state $i$ to each state. If $\boldsymbol{\pi}$ is today's probability of being in each state (a row vector), tomorrow's is $\boldsymbol{\pi}P$. Running the chain is power iteration.
 
-Where it settles is the **stationary distribution**: a $\boldsymbol{\pi}$ that doesn't change, $\boldsymbol{\pi}P = \boldsymbol{\pi}$. That's an eigenvector with eigenvalue 1. Google's original PageRank is this idea: a random surfer clicking links settles into visiting each page at a steady rate, and that rate is the page's rank.
+Where it settles is the **stationary distribution**: a $\boldsymbol{\pi}$ that doesn't change, $\boldsymbol{\pi}P = \boldsymbol{\pi}$. So $\boldsymbol{\pi}$ is a **left** eigenvector of $P$ with eigenvalue 1 (equivalently, an eigenvector of $P^\top$). The ordinary eigenvector of $P$ for eigenvalue 1 is just $(1, 1, \dots, 1)$, because every row adds to 1. Google's original PageRank is this idea: a random surfer clicking links settles into visiting each page at a steady rate, and that rate is the page's rank.
 
 ## Try it
 
@@ -115,7 +115,7 @@ print(pi)                     # about [0.833, 0.167]
 
 ## Back to the question
 
-Stationary means the flow out of "normal" equals the flow back in: $0.1\,\pi_N = 0.5\,\pi_S$, so $\pi_N = 5\pi_S$. With $\pi_N + \pi_S = 1$, that gives $\pi_S = 1/6 \approx 17\%$. In the long run a host spends about one hour in six flagged as suspicious, wherever it started. That fact is the eigenvector of $P$ for eigenvalue 1, and repeated multiplication finds it.
+Stationary means the flow out of "normal" equals the flow back in: $0.1\,\pi_N = 0.5\,\pi_S$, so $\pi_N = 5\pi_S$. With $\pi_N + \pi_S = 1$, that gives $\pi_S = 1/6 \approx 17\%$. In the long run a host spends about one hour in six flagged as suspicious, wherever it started. That vector is the left eigenvector of $P$ for eigenvalue 1, and repeated multiplication finds it.
 
 ## Where it shows up
 
