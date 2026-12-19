@@ -54,4 +54,4 @@ Every card is tagged `unit-NN`, `part-N` and its type, and arrives **suspended**
 | `concept` | `prompt`, `answer` | Ask *why*, *when* or *which tool*, not a bare definition |
 | `formula` | `prompt`, `formula`, `example` (optional) | The formula plus one worked example |
 
-Only formulas, definitions and "which tool when" facts go in the deck; worked problems stay in the exercises and problem sets. New cards beyond the first set come from the [repeat rule](../docs/methodology.md#missed-problems).
+Only formulas, definitions and "which tool when" facts go in the deck; worked problems stay in the exercises and problem sets.

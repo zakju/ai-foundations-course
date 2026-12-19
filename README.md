@@ -24,7 +24,7 @@ Three units end in a from-scratch build in NumPy: linear regression (unit 12), P
 2. **Practice:** fill in the unit's [exercise](exercises/README.md) until its checks pass, then do the practice problems the lesson lists.
 3. **Remember:** unsuspend the unit's Anki cards.
 
-The full study loop, what to do with a missed problem, the skill check that decides which units can be skimmed, and the Anki settings are in the [methodology](docs/methodology.md).
+The study loop, the final exams and the Anki settings are in the [methodology](docs/methodology.md).
 
 ## Goal and how it's measured
 
@@ -34,7 +34,7 @@ Results are recorded in this table as they come in.
 
 | Goal | Measured by | Result |
 |---|---|---|
-| Meet the math prerequisites | Diagnostic and final exam scores for each part ([how](docs/methodology.md#diagnostics-and-finals)) | Not recorded |
+| Meet the math prerequisites | Final exam score for each part ([which exams](docs/methodology.md#final-exams)) | Not recorded |
 | Use the math in code | The three builds pass their checks | Not recorded |
 | Keep it | Anki card retention 3 and 12 months after finishing | Not recorded |
 | Spend time where it pays | Study hours per part, noted here when the part is finished | Not recorded |
