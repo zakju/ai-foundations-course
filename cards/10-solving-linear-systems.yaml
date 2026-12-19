@@ -1,0 +1,48 @@
+# Unit 10: Solving linear systems. Schema: build/README.md
+notes:
+  - id: u10-outcomes
+    type: concept
+    prompt: How many solutions can a linear system have?
+    answer: None, exactly one, or infinitely many, never exactly two (if two points solve it, the whole line through them does).
+    source: MML ch. 2
+
+  - id: u10-elimination
+    type: concept
+    prompt: What are the two phases of Gaussian elimination, and which operations are allowed?
+    answer: Forward elimination to row echelon form, then back substitution. Allowed - swap rows, scale a row by a nonzero number, add a multiple of one row to another.
+    source: MML ch. 2
+
+  - id: u10-reading-echelon
+    type: fact
+    text: 'In echelon form, a row \(0 = c\) with \(c \ne 0\) means {{c1::no solution}}; a pivot in every column means {{c2::exactly one solution}}; a column without a pivot means {{c3::a free variable (infinitely many solutions)}}.'
+    source: MML ch. 2
+
+  - id: u10-invertible
+    type: concept
+    prompt: Name four conditions equivalent to "A (square) is invertible".
+    answer: \(\det A \ne 0\); \(A\mathbf{x} = \mathbf{b}\) has exactly one solution for every b; \(A\mathbf{x} = \mathbf{0}\) only for x = 0; the columns are independent (full rank).
+    source: MML ch. 2, ch. 4
+
+  - id: u10-inverse-2x2
+    type: formula
+    prompt: Inverse of \(\begin{bmatrix} a & b \\ c & d \end{bmatrix}\)?
+    formula: \(\dfrac{1}{ad - bc}\begin{bmatrix} d & -b \\ -c & a \end{bmatrix}\)
+    source: MML ch. 2
+
+  - id: u10-det-rules
+    type: fact
+    text: '\(\det(AB) = \){{c1::\(\det A \det B\)}}; swapping two rows {{c2::flips the sign}}; for a triangular matrix det = {{c3::the product of the diagonal}}.'
+    source: MML ch. 4
+
+  - id: u10-solve-not-invert
+    type: concept
+    prompt: Why does numerical code call a solver instead of computing \(A^{-1}\mathbf{b}\)?
+    answer: Elimination (np.linalg.solve) is faster and more accurate; forming the inverse adds work and rounding error.
+    source: Standard numerical practice
+    tags: [ml]
+
+  - id: u10-pivoting
+    type: concept
+    prompt: What is partial pivoting, and why is it used?
+    answer: Before eliminating a column, swap up the row with the largest entry in that column, so the algorithm never divides by a tiny number that would blow up rounding errors.
+    source: Standard numerical practice

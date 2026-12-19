@@ -1,0 +1,53 @@
+# Unit 15: Derivatives, gradients and the chain rule. Schema: build/README.md
+notes:
+  - id: u15-gradient
+    type: concept
+    prompt: What is the gradient \(\nabla f\), and which way does it point?
+    answer: The vector of partial derivatives. It points in the direction of steepest increase, is perpendicular to the contour lines, and is 0 at minima, maxima and saddle points.
+    source: MML ch. 5
+
+  - id: u15-linear-quadratic
+    type: fact
+    text: '\(\nabla(\mathbf{a}^\top\mathbf{x}) = \){{c1::\(\mathbf{a}\)}}; \(\nabla(\mathbf{x}^\top A\mathbf{x}) = \){{c2::\((A + A^\top)\mathbf{x}\)}}, which is {{c3::\(2A\mathbf{x}\)}} for symmetric A.'
+    source: MML ch. 5
+
+  - id: u15-mse-grad
+    type: formula
+    prompt: Gradient of the mean squared error \(\frac{1}{n}\|X\mathbf{w} - \mathbf{y}\|^2\)?
+    formula: \(\frac{2}{n}X^\top(X\mathbf{w} - \mathbf{y})\)
+    extra: Setting it to 0 gives the normal equations.
+    source: MML ch. 5, 9
+    tags: [ml]
+
+  - id: u15-logloss-grad
+    type: formula
+    prompt: Gradient of the mean cross-entropy of logistic regression?
+    formula: \(\frac{1}{n}X^\top(\sigma(X\mathbf{w}) - \mathbf{y})\)
+    extra: Per sample, \(\partial L/\partial z = \hat y - y\).
+    source: Derived with the chain rule (MML ch. 5)
+    tags: [ml]
+
+  - id: u15-sigmoid
+    type: formula
+    prompt: Derivative of the sigmoid \(\sigma(z) = 1/(1 + e^{-z})\)?
+    formula: \(\sigma'(z) = \sigma(z)\,(1 - \sigma(z))\)
+    source: MML ch. 5
+
+  - id: u15-chain
+    type: concept
+    prompt: What is backpropagation, in one sentence?
+    answer: The chain rule applied from the loss backward through the computation graph, multiplying local derivatives and reusing intermediate results, at about the cost of one extra forward pass.
+    source: MML ch. 5
+    tags: [ml]
+
+  - id: u15-jacobian-hessian
+    type: fact
+    text: 'The Jacobian of \(\mathbf{f}: \mathbb{R}^n \to \mathbb{R}^m\) is the {{c1::\(m \times n\)}} matrix of first partials; the Hessian of a scalar f is the matrix of {{c2::second partial derivatives}}.'
+    source: MML ch. 5
+
+  - id: u15-grad-check
+    type: formula
+    prompt: How do you check a hand-written gradient?
+    formula: \(\dfrac{\partial f}{\partial x_i} \approx \dfrac{f(\mathbf{x} + h\mathbf{e}_i) - f(\mathbf{x} - h\mathbf{e}_i)}{2h}\), \(h \approx 10^{-6}\)
+    extra: Central differences; compare with the analytic gradient.
+    source: Standard numerical practice

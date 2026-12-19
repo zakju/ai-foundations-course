@@ -1,0 +1,47 @@
+# Unit 11: Vector spaces, basis and rank. Schema: build/README.md
+notes:
+  - id: u11-independent
+    type: concept
+    prompt: Definition of linearly independent vectors?
+    answer: \(c_1\mathbf{v}_1 + \dots + c_k\mathbf{v}_k = \mathbf{0}\) only when every \(c_i = 0\); no vector is a combination of the others.
+    source: MML ch. 2
+
+  - id: u11-basis
+    type: fact
+    text: 'A basis is a set of vectors that is {{c1::linearly independent}} and {{c2::spans the space}}; the number of vectors in any basis is the {{c3::dimension}}.'
+    source: MML ch. 2
+
+  - id: u11-subspace
+    type: concept
+    prompt: Is the line \(y = 2x + 1\) a subspace of \(\mathbb{R}^2\)?
+    answer: No. A subspace must contain the origin (be closed under scaling by 0); a line is a subspace only if it passes through the origin.
+    source: MML ch. 2
+
+  - id: u11-rank
+    type: fact
+    text: 'Rank = number of {{c1::pivots}} = number of independent {{c2::columns}} = number of independent {{c3::rows}}.'
+    source: MML ch. 2
+
+  - id: u11-rank-nullity
+    type: formula
+    prompt: Rank–nullity for an \(m \times n\) matrix?
+    formula: \(\operatorname{rank}(A) + \dim N(A) = n\) (the number of columns)
+    source: MML ch. 2
+
+  - id: u11-solvable
+    type: concept
+    prompt: When is \(A\mathbf{x} = \mathbf{b}\) solvable, and when is the solution unique?
+    answer: Solvable when b is in the column space (appending b doesn't raise the rank). Unique when the null space is only {0}, i.e. rank = number of columns.
+    source: MML ch. 2
+
+  - id: u11-all-solutions
+    type: fact
+    text: 'All solutions of \(A\mathbf{x} = \mathbf{b}\) = {{c1::one particular solution}} + {{c2::any vector in the null space}}.'
+    source: MML ch. 2
+
+  - id: u11-collinear
+    type: concept
+    prompt: A dataset has columns a, b and a + b. What goes wrong in linear regression?
+    answer: The design matrix is rank-deficient, so \(X^\top X\) is singular and the weights are not unique. Drop the redundant column (or use ridge).
+    source: Lesson 11 (application of MML ch. 2)
+    tags: [ml]

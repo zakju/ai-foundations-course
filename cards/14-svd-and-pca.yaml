@@ -1,0 +1,56 @@
+# Unit 14: SVD and PCA. Schema: build/README.md
+notes:
+  - id: u14-svd
+    type: formula
+    prompt: Singular value decomposition, and its geometric meaning?
+    formula: \(A = U\Sigma V^\top\) (U, V orthogonal; Σ diagonal, \(\sigma_1 \ge \sigma_2 \ge \dots \ge 0\))
+    extra: Rotate, stretch along the axes, rotate. Exists for every matrix.
+    source: MML ch. 4
+
+  - id: u14-svd-eigen
+    type: fact
+    text: 'The right singular vectors are eigenvectors of {{c1::\(A^\top A\)}}, the left ones of {{c2::\(AA^\top\)}}, and \(\sigma_i^2\) are {{c3::their eigenvalues}}.'
+    source: MML ch. 4
+
+  - id: u14-rank
+    type: fact
+    text: 'The rank of A equals the number of {{c1::nonzero singular values}}.'
+    source: MML ch. 4
+
+  - id: u14-eckart-young
+    type: formula
+    prompt: Best rank-k approximation of A and its error (Eckart–Young)?
+    formula: \(A_k = \sum_{i=1}^{k}\sigma_i\mathbf{u}_i\mathbf{v}_i^\top\), error \(\|A - A_k\|_F = \sqrt{\sum_{i>k}\sigma_i^2}\)
+    source: MML ch. 4
+
+  - id: u14-pca-steps
+    type: concept
+    prompt: The steps of PCA via the SVD?
+    answer: Center the data (and standardize if units differ); SVD of the centered X; components = rows of \(V^\top\); variance of component i = \(\sigma_i^2/(n-1)\); project with \(Z = X_cV_k\).
+    source: MML ch. 10
+    tags: [ml]
+
+  - id: u14-pca-cov
+    type: concept
+    prompt: How is PCA related to the covariance matrix?
+    answer: The principal components are the eigenvectors of the covariance matrix, and its eigenvalues are their variances. The SVD route avoids forming \(X^\top X\), so it's more accurate.
+    source: MML ch. 10
+
+  - id: u14-choose-k
+    type: concept
+    prompt: How do you choose the number of PCA components?
+    answer: By the explained-variance ratio, keeping enough components to reach a target such as 90–99% of the total variance.
+    source: MML ch. 10
+
+  - id: u14-anomaly
+    type: concept
+    prompt: How can PCA detect anomalies?
+    answer: Fit it on normal data, then score new samples by reconstruction error \(\|\mathbf{x} - \hat{\mathbf{x}}\|\). Samples that don't follow the normal patterns reconstruct badly.
+    source: Standard application of MML ch. 10
+    tags: [security, ml]
+
+  - id: u14-center-trap
+    type: concept
+    prompt: What goes wrong if PCA is run without centering, or on unscaled features?
+    answer: Without centering, the first component points toward the mean. Without scaling, features with large units dominate the variance.
+    source: MML ch. 10

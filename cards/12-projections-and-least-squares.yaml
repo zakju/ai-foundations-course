@@ -1,0 +1,55 @@
+# Unit 12: Projections and least squares. Schema: build/README.md
+notes:
+  - id: u12-project-line
+    type: formula
+    prompt: Projection of b onto the line through a?
+    formula: \(\mathbf{p} = \dfrac{\mathbf{a}^\top\mathbf{b}}{\mathbf{a}^\top\mathbf{a}}\,\mathbf{a}\)
+    extra: The error \(\mathbf{b} - \mathbf{p}\) is perpendicular to a.
+    source: MML ch. 3
+
+  - id: u12-normal-equations
+    type: formula
+    prompt: Normal equations for least squares, and the idea behind them?
+    formula: \(A^\top A\,\hat{\mathbf{x}} = A^\top\mathbf{b}\)
+    extra: The residual \(\mathbf{b} - A\hat{\mathbf{x}}\) must be perpendicular to every column of A.
+    source: MML ch. 3, 9
+
+  - id: u12-projection-matrix
+    type: formula
+    prompt: Projection matrix onto the column space of A, and its two properties?
+    formula: \(P = A(A^\top A)^{-1}A^\top\), \(P^2 = P\), \(P^\top = P\)
+    source: MML ch. 3
+
+  - id: u12-orthonormal
+    type: concept
+    prompt: How does least squares simplify with orthonormal columns Q?
+    answer: \(\hat{\mathbf{x}} = Q^\top\mathbf{b}\) and \(P = QQ^\top\), with no inverse needed. That's why solvers use a QR factorization.
+    source: MML ch. 3
+
+  - id: u12-regression
+    type: concept
+    prompt: How do you set up linear regression \(y \approx w_0 + w_1x_1 + \dots\) as least squares?
+    answer: Build the design matrix X with a column of ones (intercept) next to the features, then solve \(X^\top X\mathbf{w} = X^\top\mathbf{y}\).
+    source: MML ch. 9; 18.05 reading 25
+    tags: [ml]
+
+  - id: u12-simple-slope
+    type: formula
+    prompt: Slope of the simple regression line, and a point it always passes through?
+    formula: \(\hat{w}_1 = \operatorname{Cov}(x, y)/\operatorname{Var}(x)\), through \((\bar x, \bar y)\)
+    source: 18.05 reading 25
+
+  - id: u12-r2
+    type: formula
+    prompt: Definition of \(R^2\)?
+    formula: \(R^2 = 1 - \dfrac{\sum (y_i - \hat y_i)^2}{\sum (y_i - \bar y)^2}\)
+    extra: Share of the variance of y explained by the fit.
+    source: 18.05 reading 25
+
+  - id: u12-ridge
+    type: formula
+    prompt: Ridge regression normal equations?
+    formula: \((X^\top X + \lambda I)\hat{\mathbf{w}} = X^\top\mathbf{y}\)
+    extra: Always solvable for λ > 0; shrinks the weights.
+    source: MML ch. 9
+    tags: [ml]

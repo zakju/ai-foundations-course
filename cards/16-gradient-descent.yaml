@@ -1,0 +1,55 @@
+# Unit 16: Gradient descent. Schema: build/README.md
+notes:
+  - id: u16-update
+    type: formula
+    prompt: The gradient descent update?
+    formula: \(\mathbf{w} \leftarrow \mathbf{w} - \eta\,\nabla f(\mathbf{w})\)
+    source: MML ch. 7
+
+  - id: u16-lr
+    type: concept
+    prompt: Symptoms of a learning rate that is too small and too large?
+    answer: Too small - the loss falls slowly in a steady line. Too large - the loss oscillates, jumps or rises (diverges).
+    source: MML ch. 7
+
+  - id: u16-stable-lr
+    type: formula
+    prompt: For a quadratic, which learning rates converge?
+    formula: \(0 < \eta < 2/\lambda_{\max}\) (largest eigenvalue of the Hessian)
+    example: \(f = 3x^2\), \(f'' = 6\) → \(\eta < 1/3\).
+    source: MML ch. 7
+
+  - id: u16-scaling
+    type: concept
+    prompt: Why does gradient descent zig-zag, and what is the cheapest fix?
+    answer: The loss surface is a narrow valley (Hessian eigenvalues far apart), so the step size is limited by the steep direction. Standardize the features; momentum or Adam also help.
+    source: MML ch. 7
+    tags: [ml]
+
+  - id: u16-convex
+    type: concept
+    prompt: Why does convexity matter for gradient descent?
+    answer: For a convex function every local minimum is global, so a suitable step size finds the best answer. Least squares and logistic regression are convex; neural networks are not.
+    source: MML ch. 7
+
+  - id: u16-minibatch
+    type: concept
+    prompt: What is a mini-batch gradient, and how noisy is it?
+    answer: The gradient averaged over a random subset of B samples. It is unbiased, and its noise shrinks like \(1/\sqrt{B}\).
+    source: MML ch. 7
+    tags: [ml]
+
+  - id: u16-logistic
+    type: formula
+    prompt: Logistic regression model and loss?
+    formula: \(P(y{=}1 \mid \mathbf{x}) = \sigma(\mathbf{w}^\top\mathbf{x} + b)\); loss = mean cross-entropy (Bernoulli negative log-likelihood)
+    extra: Convex, no closed form, trained by gradient descent.
+    source: Lesson 16 (from units 6 and 15)
+    tags: [ml, security]
+
+  - id: u16-leakage
+    type: concept
+    prompt: When standardizing features, which data should the mean and standard deviation come from?
+    answer: The training data only; using test data leaks information and makes the test score too optimistic.
+    source: Standard ML practice
+    tags: [ml]

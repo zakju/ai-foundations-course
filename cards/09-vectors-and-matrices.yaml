@@ -1,0 +1,49 @@
+# Unit 9: Vectors and matrices. Schema: build/README.md
+notes:
+  - id: u09-dot
+    type: formula
+    prompt: Dot product of u and v, two ways?
+    formula: \(\mathbf{u}\cdot\mathbf{v} = \sum_i u_i v_i = \|\mathbf{u}\|\|\mathbf{v}\|\cos\theta\)
+    extra: Zero means orthogonal.
+    source: MML ch. 3
+
+  - id: u09-cosine
+    type: formula
+    prompt: Cosine similarity, and what it ignores?
+    formula: \(\dfrac{\mathbf{u}\cdot\mathbf{v}}{\|\mathbf{u}\|\|\mathbf{v}\|}\)
+    extra: Compares direction only, not length. Used to compare embeddings and feature vectors.
+    source: MML ch. 3
+    tags: [ml]
+
+  - id: u09-norms
+    type: fact
+    text: 'L2 norm = {{c1::\(\sqrt{\sum u_i^2}\)}}; L1 norm = {{c2::\(\sum |u_i|\)}}; L∞ norm = {{c3::\(\max |u_i|\)}}.'
+    source: MML ch. 3
+
+  - id: u09-shapes
+    type: fact
+    text: '\((m \times n)(n \times p)\) gives an {{c1::\(m \times p\)}} matrix; the product needs {{c2::the columns of the first to match the rows of the second}}.'
+    source: MML ch. 2
+
+  - id: u09-column-view
+    type: concept
+    prompt: What is \(A\mathbf{x}\) in the column view?
+    answer: A linear combination of the columns of A, weighted by the entries of x \(\big(x_1\mathbf{a}_1 + \dots + x_n\mathbf{a}_n\big)\).
+    source: MML ch. 2
+
+  - id: u09-transpose-product
+    type: fact
+    text: '\((AB)^\top = \){{c1::\(B^\top A^\top\)}} and \((AB)^{-1} = \){{c2::\(B^{-1}A^{-1}\)}}.'
+    source: MML ch. 2
+
+  - id: u09-columns-images
+    type: concept
+    prompt: Reading a matrix as a transformation, what do its columns tell you, and what does the determinant tell you?
+    answer: The columns are where the basis vectors land. The determinant is the factor by which areas (volumes) scale; 0 means space is flattened.
+    source: MML ch. 2, ch. 4
+
+  - id: u09-orthogonal-matrix
+    type: concept
+    prompt: What is an orthogonal matrix Q, and what does it do to vectors?
+    answer: \(Q^\top Q = I\) (orthonormal columns), so \(Q^{-1} = Q^\top\). It rotates or reflects without changing lengths or angles.
+    source: MML ch. 3

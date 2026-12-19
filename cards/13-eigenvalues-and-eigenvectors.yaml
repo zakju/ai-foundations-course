@@ -1,0 +1,55 @@
+# Unit 13: Eigenvalues and eigenvectors. Schema: build/README.md
+notes:
+  - id: u13-definition
+    type: formula
+    prompt: Definition of an eigenvector and eigenvalue, and how to find the eigenvalues?
+    formula: \(A\mathbf{v} = \lambda\mathbf{v}\) with \(\mathbf{v} \ne \mathbf{0}\); solve \(\det(A - \lambda I) = 0\)
+    source: MML ch. 4
+
+  - id: u13-2x2
+    type: formula
+    prompt: Characteristic equation of a 2 × 2 matrix?
+    formula: \(\lambda^2 - (\operatorname{tr}A)\,\lambda + \det A = 0\)
+    source: MML ch. 4
+
+  - id: u13-trace-det
+    type: fact
+    text: 'Sum of the eigenvalues = {{c1::the trace}}; product of the eigenvalues = {{c2::the determinant}}.'
+    source: MML ch. 4
+
+  - id: u13-transformed
+    type: fact
+    text: 'Eigenvalues of \(A^k\) are {{c1::\(\lambda^k\)}}; of \(A^{-1}\) are {{c2::\(1/\lambda\)}}; of \(A + cI\) are {{c3::\(\lambda + c\)}}; of a triangular matrix are {{c4::its diagonal entries}}.'
+    source: MML ch. 4
+
+  - id: u13-diagonalize
+    type: formula
+    prompt: Diagonalization of A, and what it makes easy?
+    formula: \(A = V\Lambda V^{-1}\), so \(A^k = V\Lambda^kV^{-1}\)
+    extra: Needs n independent eigenvectors (columns of V).
+    source: MML ch. 4
+
+  - id: u13-spectral
+    type: concept
+    prompt: What does the spectral theorem guarantee for a symmetric matrix?
+    answer: Real eigenvalues and orthonormal eigenvectors, so \(A = Q\Lambda Q^\top\). Covariance matrices are symmetric.
+    source: MML ch. 4
+
+  - id: u13-pos-def
+    type: concept
+    prompt: What does "positive definite" mean, in two equivalent ways?
+    answer: \(\mathbf{x}^\top A\mathbf{x} > 0\) for every nonzero x; for symmetric A, all eigenvalues are positive. A positive definite Hessian means a bowl (local minimum).
+    source: MML ch. 4
+
+  - id: u13-power
+    type: concept
+    prompt: How does power iteration work, and what controls its speed?
+    answer: Repeat \(\mathbf{x} \leftarrow A\mathbf{x}/\|A\mathbf{x}\|\); x lines up with the dominant eigenvector. Speed depends on the ratio \(|\lambda_2/\lambda_1|\).
+    source: Standard result
+
+  - id: u13-markov
+    type: concept
+    prompt: What is the stationary distribution of a Markov chain with transition matrix P, in eigen terms?
+    answer: The probability vector π with \(\boldsymbol\pi P = \boldsymbol\pi\), a (left) eigenvector with eigenvalue 1. PageRank is this on the link graph.
+    source: Standard result
+    tags: [security]
