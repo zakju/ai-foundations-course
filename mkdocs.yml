@@ -51,9 +51,11 @@ markdown_extensions:
 extra_javascript:
   - javascripts/mathjax.js
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+  - javascripts/flashcards.js
 
 extra_css:
   - stylesheets/extra.css
+  - stylesheets/flashcards.css
 
 nav:
   - Overview: index.md
@@ -79,6 +81,7 @@ nav:
           - "16. Gradient descent": lessons/16-gradient-descent.md
   - Practice:
       - Exercises: exercises/README.md
+      - Flashcards: flashcards.md
   - About:
       - Methodology: docs/methodology.md
       - Sources and credits: docs/sources.md

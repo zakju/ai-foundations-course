@@ -19,6 +19,8 @@ python build/check.py
 
 The lessons and docs are also published as a website, built with [MkDocs](https://www.mkdocs.org/) and the [Material theme](https://squidfunk.github.io/mkdocs-material/) from `mkdocs.yml`. The repository's markdown stays the single source: `make_site.py` copies the pages into `build/site_src/`, points links to files the site doesn't include (exercises, cards) at GitHub, and turns the hidden self-check answers into collapsible boxes. `site/extra.css` and `site/mathjax.js` set the diagram background and the math rendering.
 
+The site's **Flashcards** page shows the same cards as the deck, for review in the browser: `flashcards.py` turns the cards in `cards/` into `assets/flashcards.json` (one flashcard per cloze, in the same subdecks and order as the Anki deck), and `site/flashcards.js` and `site/flashcards.css` run the page. These three files are shared with the other course websites and kept identical in each repository; course-specific settings stay in `make_site.py`.
+
 ```sh
 python build/make_site.py && mkdocs serve    # live preview at http://127.0.0.1:8000
 ```

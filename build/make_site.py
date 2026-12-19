@@ -7,6 +7,7 @@ site shows into build/site_src/ (gitignored) and adapts them for MkDocs:
 - links to a folder point to that folder's README
 - the lessons overview (lessons/README.md) is the home page; the repository README is not part of the site
 - <details> answer blocks become collapsible admonitions
+- the cards become the Flashcards page (build/flashcards.py)
 - lines marked <!-- repo-only --> (such as the link to the website itself) are dropped
 
 Then run:  mkdocs build   (or mkdocs serve for a live preview)
@@ -15,6 +16,9 @@ import posixpath
 import re
 import shutil
 from pathlib import Path
+
+import flashcards
+from units import PARTS, UNITS
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "build" / "site_src"
@@ -28,6 +32,9 @@ PAGES = [
     "build/README.md",
 ]
 ASSETS = ["lessons/images/*.svg"]
+
+# Shown on the Flashcards page under the shared introduction.
+FLASHCARD_NOTE = "In Anki, a unit's cards stay suspended until the unit is reached ([methodology](docs/methodology.md#anki-settings)); pick the same units here."
 
 LINK = re.compile(r"(\]\()([^)\s]+)(\))")
 DETAILS = re.compile(
@@ -69,6 +76,14 @@ def details_to_admonition(match):
     return f'??? success "{title}"\n\n{indented}\n'
 
 
+def flashcard_decks():
+    """The Anki deck's part and unit subdecks (build/units.py), in deck order, for the Flashcards page."""
+    return [{"path": [f"{u.part} {PARTS[u.part]}", f"{n:02d} {u.title}"],
+             "lesson": f"lessons/{u.slug}.md",
+             "notes": flashcards.load(ROOT / "cards" / f"{u.slug}.yaml"), "card_dir": ROOT / "cards"}
+            for n, u in UNITS.items()]
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -88,8 +103,12 @@ def main():
             shutil.copy2(src, dest)
     (OUT / "stylesheets").mkdir(exist_ok=True)
     shutil.copy2(ROOT / "build" / "site" / "extra.css", OUT / "stylesheets" / "extra.css")
+    shutil.copy2(ROOT / "build" / "site" / "flashcards.css", OUT / "stylesheets" / "flashcards.css")
     (OUT / "javascripts").mkdir(exist_ok=True)
     shutil.copy2(ROOT / "build" / "site" / "mathjax.js", OUT / "javascripts" / "mathjax.js")
+    shutil.copy2(ROOT / "build" / "site" / "flashcards.js", OUT / "javascripts" / "flashcards.js")
+    n = flashcards.write(OUT, flashcard_decks(), note=FLASHCARD_NOTE)
+    print(f"{n} flashcards written to {OUT.relative_to(ROOT)}/flashcards.md")
     print(f"{len(pages)} pages written to {OUT.relative_to(ROOT)}")
 
 
