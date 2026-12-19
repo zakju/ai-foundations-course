@@ -1,0 +1,37 @@
+# Unit 6: Maximum likelihood estimation. Schema: build/README.md
+notes:
+  - id: u06-likelihood
+    type: formula
+    prompt: Likelihood and log-likelihood of θ for independent data \(x_1..x_n\)?
+    formula: \(L(\theta) = \prod_i f(x_i \mid \theta)\), \(\ell(\theta) = \sum_i \ln f(x_i \mid \theta)\)
+    extra: Same maximum; sums are easier and don't underflow.
+    source: 18.05 reading 10b
+
+  - id: u06-recipe
+    type: concept
+    prompt: Recipe for a maximum likelihood estimate?
+    answer: Write \(\ell(\theta)\), set \(d\ell/d\theta = 0\), solve, check it is a maximum (and check the endpoints). If there's no closed form, maximize numerically.
+    source: 18.05 reading 10b
+
+  - id: u06-not-a-distribution
+    type: concept
+    prompt: Is the likelihood \(L(\theta)\) a probability distribution over θ?
+    answer: No. It is the probability of the data as a function of θ and need not integrate to 1. Getting a distribution over θ needs a prior (Bayes).
+    source: 18.05 reading 10b
+
+  - id: u06-standard-mles
+    type: fact
+    text: 'MLEs: Bernoulli \(\hat p = \){{c1::\(k/n\)}}; exponential \(\hat\lambda = \){{c2::\(1/\bar x\)}}; normal \(\hat\mu = \){{c3::\(\bar x\)}}; Uniform(0, b) \(\hat b = \){{c4::\(\max x_i\)}}.'
+    source: 18.05 reading 10b
+
+  - id: u06-variance-bias
+    type: concept
+    prompt: Why does the usual sample variance divide by n − 1 while the normal MLE divides by n?
+    answer: Dividing by n is biased low, because deviations are measured from \(\bar x\), not the true mean. n − 1 corrects the bias; the difference vanishes for large n.
+    source: 18.05 reading 10b
+
+  - id: u06-loss-link
+    type: fact
+    text: Squared-error loss is the negative log-likelihood under {{c1::normal (Gaussian) noise}}; cross-entropy loss is the negative log-likelihood of a {{c2::Bernoulli or categorical}} model.
+    source: MML ch. 8 and 9
+    tags: [ml]

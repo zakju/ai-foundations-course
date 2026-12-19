@@ -1,0 +1,38 @@
+# Unit 5: Law of large numbers and the central limit theorem. Schema: build/README.md
+notes:
+  - id: u05-mean-of-mean
+    type: fact
+    text: 'For n i.i.d. draws with mean μ and SD σ: \(E[\bar X] = \){{c1::μ}} and \(\operatorname{SD}(\bar X) = \){{c2::\(\sigma/\sqrt{n}\)}} (the standard error).'
+    source: 18.05 reading 6b
+
+  - id: u05-four-times
+    type: concept
+    prompt: How much more data halves the standard error of a mean?
+    answer: Four times as much, because the standard error scales as \(1/\sqrt{n}\).
+    source: 18.05 reading 6b
+
+  - id: u05-lln
+    type: concept
+    prompt: What does the law of large numbers say, and why does it matter for simulation?
+    answer: The sample mean converges to the true mean as n grows. A simulated frequency therefore approaches the true probability.
+    source: 18.05 reading 6b
+
+  - id: u05-clt
+    type: formula
+    prompt: Central limit theorem for the sample mean and the sum?
+    formula: \(\bar X_n \approx N(\mu, \sigma^2/n)\), \(S_n \approx N(n\mu, n\sigma^2)\) for large n
+    extra: Whatever the shape of the original distribution (finite variance, i.i.d.).
+    source: 18.05 reading 6b
+
+  - id: u05-clt-trap
+    type: concept
+    prompt: Does the CLT make the data normal?
+    answer: No. Only the average (or sum) of many draws is approximately normal; the individual data keep their shape.
+    source: 18.05 reading 6b
+
+  - id: u05-minibatch
+    type: concept
+    prompt: Why does a bigger mini-batch give a less noisy gradient, and by how much?
+    answer: A mini-batch gradient is an average, so its standard deviation shrinks like \(1/\sqrt{\text{batch size}}\).
+    source: Lesson 5 (application of 18.05 reading 6b)
+    tags: [ml]

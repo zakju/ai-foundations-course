@@ -1,0 +1,51 @@
+# Unit 8: Bayesian inference. Schema: build/README.md
+notes:
+  - id: u08-posterior
+    type: formula
+    prompt: Bayes' rule for a parameter θ?
+    formula: \(f(\theta \mid \text{data}) \propto L(\text{data} \mid \theta)\, f(\theta)\)
+    extra: posterior ∝ likelihood × prior; normalize at the end.
+    source: 18.05 readings 11, 13a
+
+  - id: u08-bayes-table
+    type: concept
+    prompt: How does a Bayes table work?
+    answer: One row per hypothesis. Multiply prior × likelihood, then divide each product by the column total to get the posterior.
+    source: 18.05 reading 11
+
+  - id: u08-beta-binomial
+    type: formula
+    prompt: Beta(a, b) prior, then k successes in n trials. Posterior?
+    formula: \(\text{Beta}(a + k,\; b + n - k)\)
+    extra: Mean of Beta(a, b) is \(a/(a+b)\). Beta(1, 1) is uniform.
+    source: 18.05 readings 14a, 15a
+
+  - id: u08-conjugate
+    type: concept
+    prompt: What is a conjugate prior?
+    answer: A prior whose posterior is in the same family, so updating just changes parameters. Beta–binomial and normal–normal are the standard pairs.
+    source: 18.05 reading 15a
+
+  - id: u08-laplace
+    type: formula
+    prompt: Probability the next trial succeeds after k of n, with a uniform prior?
+    formula: \((k + 1)/(n + 2)\)
+    extra: Laplace's rule; the posterior mean of Beta(k+1, n−k+1). Never exactly 0 or 1.
+    source: 18.05 reading 12a
+
+  - id: u08-odds
+    type: fact
+    text: 'Posterior odds = {{c1::prior odds}} × {{c2::likelihood ratio (Bayes factor)}}.'
+    source: 18.05 reading 12b
+
+  - id: u08-credible-vs-confidence
+    type: concept
+    prompt: How does a 95% credible (probability) interval differ from a 95% confidence interval?
+    answer: A credible interval says θ is in it with 95% probability, given the prior. A confidence interval says the procedure catches θ 95% of the time.
+    source: 18.05 readings 16, 20
+
+  - id: u08-zero-prior
+    type: concept
+    prompt: Why should a prior never give a possible value probability 0?
+    answer: Posterior ∝ likelihood × prior, so a zero prior stays zero whatever the data shows.
+    source: 18.05 reading 15b

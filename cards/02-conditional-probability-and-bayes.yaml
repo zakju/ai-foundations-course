@@ -1,0 +1,47 @@
+# Unit 2: Conditional probability and Bayes' rule. Schema: build/README.md
+notes:
+  - id: u02-conditional
+    type: formula
+    prompt: Definition of \(P(A \mid B)\)?
+    formula: \(P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}\)
+    extra: Knowing B shrinks the sample space to B.
+    source: 18.05 reading 3
+
+  - id: u02-total-probability
+    type: formula
+    prompt: Law of total probability, for a partition \(B_1, \dots, B_n\)?
+    formula: \(P(A) = \sum_i P(A \mid B_i)\,P(B_i)\)
+    source: 18.05 reading 3
+
+  - id: u02-bayes
+    type: formula
+    prompt: Bayes' rule, and the names of its parts?
+    formula: \(P(H \mid E) = \dfrac{P(E \mid H)\,P(H)}{P(E)}\)
+    extra: posterior = likelihood × prior ÷ evidence
+    source: 18.05 reading 3
+
+  - id: u02-base-rate
+    type: concept
+    prompt: A detector catches 99% of attacks and false-alarms on 1% of normal traffic. Attacks are 0.1% of traffic. Roughly what share of alerts are real, and why?
+    answer: About 9%. Per 10,000 connections there are about 10 true alerts but about 100 false ones, because the normal class is so large (the base-rate fallacy).
+    source: 18.05 reading 3; numbers are illustrative
+    tags: [security]
+
+  - id: u02-frequency-tree
+    type: concept
+    prompt: What is the fastest reliable way to solve a Bayes word problem?
+    answer: Imagine a round population (say 10,000), split it by the prior, then by each branch's likelihood, and divide the count you want by the total that shows the evidence.
+    source: 18.05 reading 3
+
+  - id: u02-sequential
+    type: concept
+    prompt: How do you combine two independent pieces of evidence with Bayes' rule?
+    answer: The posterior after the first becomes the prior for the second. This is only valid if the pieces are independent given the hypothesis.
+    source: 18.05 reading 3
+
+  - id: u02-fpr-vs-sensitivity
+    type: concept
+    prompt: For a rare-event detector, which usually raises precision more, higher sensitivity or a lower false-positive rate?
+    answer: A lower false-positive rate, because false positives come from the huge normal class and dominate the denominator.
+    source: Lesson 2, worked from 18.05 reading 3
+    tags: [security]

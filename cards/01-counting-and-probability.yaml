@@ -1,0 +1,54 @@
+# Unit 1: Counting and probability. Schema: build/README.md
+notes:
+  - id: u01-count-with-repeats
+    type: formula
+    prompt: Number of length-k strings from an alphabet of n symbols (repeats allowed)?
+    formula: \(n^k\)
+    example: 4-digit PIN → \(10^4 = 10{,}000\).
+    source: 18.05 reading 1b
+
+  - id: u01-permutations
+    type: formula
+    prompt: Ways to choose k of n items <b>in order</b>, no repeats?
+    formula: \(\dfrac{n!}{(n-k)!}\)
+    example: Gold, silver, bronze among 8 → \(8 \cdot 7 \cdot 6 = 336\).
+    source: 18.05 reading 1b
+
+  - id: u01-combinations
+    type: formula
+    prompt: Ways to choose k of n items, <b>order ignored</b>?
+    formula: \(\dbinom{n}{k} = \dfrac{n!}{k!\,(n-k)!}\)
+    example: '5-card hands: \(\binom{52}{5} = 2{,}598{,}960\).'
+    source: 18.05 reading 1b
+
+  - id: u01-order-test
+    type: concept
+    prompt: How do you decide between a permutation and a combination?
+    answer: Ask whether swapping two chosen items gives a different result. If it does, order matters (permutation); if not, use a combination.
+    source: 18.05 reading 1b
+
+  - id: u01-complement
+    type: concept
+    prompt: A question asks for the probability of "at least one". What is the usual move?
+    answer: 'Use the complement: \(1 - P(\text{none})\), because "none" is usually a single product.'
+    source: 18.05 reading 2
+
+  - id: u01-inclusion-exclusion
+    type: formula
+    prompt: \(P(A \cup B) = \;?\)
+    formula: \(P(A) + P(B) - P(A \cap B)\)
+    extra: Adding P(A) and P(B) counts the overlap twice.
+    source: 18.05 reading 2
+
+  - id: u01-independent-vs-disjoint
+    type: concept
+    prompt: Are two disjoint events with nonzero probability independent?
+    answer: No. They are dependent, because knowing one happened tells you the other did not. Independent means \(P(A \cap B) = P(A)P(B)\).
+    source: 18.05 reading 3
+
+  - id: u01-birthday-bound
+    type: fact
+    text: 'Birthday bound: drawing at random from N values, a repeat becomes likely after about {{c1::\(\sqrt{N}\)}} draws, so a b-bit hash has collisions after about {{c2::\(2^{b/2}\)}} inputs.'
+    extra: 23 people already give a 50.7% chance of a shared birthday.
+    source: 18.05 reading 2 (birthday problem); hash application is a standard result
+    tags: [security]

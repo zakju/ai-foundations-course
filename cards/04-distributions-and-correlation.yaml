@@ -1,0 +1,65 @@
+# Unit 4: Common distributions, covariance and correlation. Schema: build/README.md
+notes:
+  - id: u04-binomial
+    type: formula
+    prompt: 'Binomial(n, p): what it models, PMF, mean, variance?'
+    formula: \(\binom{n}{k}p^k(1-p)^{n-k}\), mean \(np\), variance \(np(1-p)\)
+    extra: Count of successes in n independent trials with the same p.
+    source: 18.05 reading 4a
+
+  - id: u04-geometric
+    type: formula
+    prompt: 'Geometric(p), counting trials until the first success: PMF and mean?'
+    formula: \((1-p)^{k-1}p\), mean \(1/p\)
+    extra: Some texts count failures before the success instead (mean \((1-p)/p\)). Check the convention.
+    source: 18.05 reading 4a
+
+  - id: u04-poisson
+    type: formula
+    prompt: 'Poisson(λ): what it models, PMF, mean, variance?'
+    formula: \(e^{-\lambda}\lambda^k/k!\), mean = variance = \(\lambda\)
+    extra: Counts of rare independent events in a window, such as failed logins per minute.
+    source: Standard result (18.05 problem sets)
+    tags: [security]
+
+  - id: u04-exponential
+    type: formula
+    prompt: 'Exponential(λ): what it models, PDF, mean, variance?'
+    formula: \(\lambda e^{-\lambda x}\), mean \(1/\lambda\), variance \(1/\lambda^2\)
+    extra: Waiting time between events of a Poisson process with rate λ. Memoryless.
+    source: 18.05 reading 5c
+
+  - id: u04-uniform
+    type: formula
+    prompt: 'Uniform(a, b): mean and variance?'
+    formula: mean \((a+b)/2\), variance \((b-a)^2/12\)
+    source: 18.05 reading 5c
+
+  - id: u04-standardize
+    type: formula
+    prompt: How do you turn \(X \sim N(\mu, \sigma^2)\) into a standard normal?
+    formula: \(Z = (X - \mu)/\sigma \sim N(0, 1)\)
+    source: 18.05 reading 5c
+
+  - id: u04-689599
+    type: fact
+    text: 'Normal: about {{c1::68%}} within ±1σ, {{c2::95%}} within ±2σ (exactly ±{{c3::1.96}}σ), {{c4::99.7%}} within ±3σ.'
+    source: 18.05 reading 5c
+
+  - id: u04-covariance
+    type: formula
+    prompt: Covariance and correlation of X and Y?
+    formula: \(\operatorname{Cov}(X,Y) = E[XY] - E[X]E[Y]\), \(\rho = \dfrac{\operatorname{Cov}(X,Y)}{\sigma_X\sigma_Y} \in [-1, 1]\)
+    source: 18.05 reading 7b
+
+  - id: u04-uncorrelated
+    type: concept
+    prompt: If \(\rho = 0\), are X and Y independent?
+    answer: Not necessarily. Correlation only measures linear relationships; \(Y = X^2\) with symmetric X has \(\rho = 0\) yet depends on X. Independence does imply \(\rho = 0\).
+    source: 18.05 reading 7b
+
+  - id: u04-var-sum-general
+    type: formula
+    prompt: \(\operatorname{Var}(X + Y)\) in general?
+    formula: \(\operatorname{Var}(X) + \operatorname{Var}(Y) + 2\operatorname{Cov}(X, Y)\)
+    source: 18.05 reading 7b

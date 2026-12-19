@@ -1,0 +1,56 @@
+# Unit 7: Hypothesis tests and confidence intervals. Schema: build/README.md
+notes:
+  - id: u07-p-value
+    type: concept
+    prompt: Definition of a p-value, and the most common misreading?
+    answer: The probability, assuming \(H_0\) is true, of a test statistic at least as extreme as the one observed. It is <b>not</b> \(P(H_0 \text{ true} \mid \text{data})\).
+    source: 18.05 reading 17b
+
+  - id: u07-z-stat
+    type: formula
+    prompt: 'z-statistic for testing \(H_0: \mu = \mu_0\) with known σ?'
+    formula: \(z = \dfrac{\bar x - \mu_0}{\sigma/\sqrt{n}}\)
+    extra: Unknown σ → use s and the t distribution with n − 1 degrees of freedom.
+    source: 18.05 readings 17b, 18
+
+  - id: u07-errors
+    type: fact
+    text: 'Type I error = {{c1::rejecting a true \(H_0\) (false positive)}}, probability {{c2::α}}. Type II error = {{c3::not rejecting a false \(H_0\) (false negative)}}, probability β. Power = {{c4::1 − β}}.'
+    source: 18.05 reading 17b
+
+  - id: u07-power
+    type: concept
+    prompt: What increases the power of a test?
+    answer: More data, a larger true effect, less noise, or a larger α (which costs more false positives).
+    source: 18.05 reading 18
+
+  - id: u07-multiple
+    type: concept
+    prompt: 100 independent features are tested at α = 0.05 and none truly matters. What happens?
+    answer: About 5 come out "significant" by chance (the multiple-comparisons problem). Correct α (e.g. Bonferroni, α/m) or validate on new data.
+    source: 18.05 reading 19
+    tags: [ml]
+
+  - id: u07-ci
+    type: formula
+    prompt: 95% confidence interval for μ with known σ?
+    formula: \(\bar x \pm 1.96\,\sigma/\sqrt{n}\)
+    source: 18.05 reading 22
+
+  - id: u07-ci-meaning
+    type: concept
+    prompt: What does "95% confidence" mean?
+    answer: The procedure produces intervals that contain the true parameter 95% of the time. A single computed interval either contains it or not.
+    source: 18.05 reading 23a
+
+  - id: u07-ci-test-link
+    type: concept
+    prompt: How is a two-sided test at level α related to a confidence interval?
+    answer: It rejects \(\mu_0\) exactly when \(\mu_0\) lies outside the \(1 - \alpha\) confidence interval.
+    source: 18.05 reading 23a
+
+  - id: u07-bootstrap
+    type: concept
+    prompt: How do you get a percentile bootstrap interval for a statistic?
+    answer: Resample the data with replacement (same size) many times, recompute the statistic each time, and take the 2.5th and 97.5th percentiles.
+    source: 18.05 reading 24

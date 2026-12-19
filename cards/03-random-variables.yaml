@@ -1,0 +1,48 @@
+# Unit 3: Random variables, expected value and variance. Schema: build/README.md
+notes:
+  - id: u03-pmf-pdf-cdf
+    type: fact
+    text: 'A PMF gives {{c1::\(P(X = x)\)}}; a PDF gives probability as {{c2::area under the curve}}; a CDF gives {{c3::\(P(X \le x)\)}}.'
+    extra: For a continuous X, \(P(X = x) = 0\) and \(f(x)\) can exceed 1. \(f = F'\).
+    source: 18.05 readings 4a, 5b
+
+  - id: u03-expectation
+    type: formula
+    prompt: Expected value of X, discrete and continuous?
+    formula: \(E[X] = \sum_x x\,p(x) \quad\text{or}\quad \int x\,f(x)\,dx\)
+    source: 18.05 readings 4b, 6a
+
+  - id: u03-linearity
+    type: fact
+    text: '\(E[aX + b] = \){{c1::\(aE[X] + b\)}} and \(E[X + Y] = \){{c2::\(E[X] + E[Y]\)}}, which holds {{c3::always, even for dependent X and Y}}.'
+    source: 18.05 reading 4b
+
+  - id: u03-variance
+    type: formula
+    prompt: Computing formula for \(\operatorname{Var}(X)\)?
+    formula: \(\operatorname{Var}(X) = E[X^2] - (E[X])^2\)
+    example: 'Fair die: \(91/6 - 3.5^2 = 35/12\).'
+    source: 18.05 reading 5a
+
+  - id: u03-var-scaling
+    type: fact
+    text: '\(\operatorname{Var}(aX + b) = \){{c1::\(a^2\operatorname{Var}(X)\)}}.'
+    extra: Shifting does not change spread; scaling by a scales the SD by |a|.
+    source: 18.05 reading 5a
+
+  - id: u03-var-sum
+    type: fact
+    text: '\(\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y)\) holds when X and Y are {{c1::independent (uncorrelated)}}; \(\operatorname{Var}(X - Y)\) is then {{c2::\(\operatorname{Var}(X) + \operatorname{Var}(Y)\)}}.'
+    source: 18.05 reading 5a
+
+  - id: u03-function-of-x
+    type: concept
+    prompt: Is \(E[h(X)] = h(E[X])\)?
+    answer: Not in general (only for linear h). Compute \(E[h(X)] = \sum h(x)\,p(x)\) directly. Example \(E[X^2] \ne (E[X])^2\); the difference is the variance.
+    source: 18.05 reading 4b
+
+  - id: u03-inverse-transform
+    type: concept
+    prompt: How can uniform random numbers be turned into exponential ones?
+    answer: Inverse transform. If \(U \sim \text{Uniform}(0,1)\), then \(-\ln(U)/\lambda \sim \text{Exponential}(\lambda)\). In general, apply the inverse CDF to U.
+    source: 18.05 reading 5d
