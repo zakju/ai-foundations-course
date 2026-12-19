@@ -2,18 +2,23 @@ Copyright (c) 2026 zakju
 
 All original work in this repository (lessons, diagrams, Anki cards,
 documents and code, including build/ and exercises/) is licensed under the
-Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
-License (CC BY-NC-SA 4.0).
+Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International
+License (CC BY-NC-ND 4.0).
 
-You may share and adapt it, provided that you:
-  - give appropriate credit to this repository, link to the license and
-    indicate any changes;
-  - do not use it for commercial purposes;
-  - distribute any adaptation under the same license.
+It may be read, used and shared in unchanged form, provided that:
+  - appropriate credit is given to this repository, with a link to the
+    license;
+  - it is not used for commercial purposes, including selling it or
+    anything made from it;
+  - no modified versions or works based on it are distributed.
 
-Summary: https://creativecommons.org/licenses/by-nc-sa/4.0/
-Full legal text: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+Summary: https://creativecommons.org/licenses/by-nc-nd/4.0/
+Full legal text: https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode
 
 The license covers only the original work in this repository. Third-party
 sources are linked, not included, and keep their own terms; see
 docs/sources.md, section "Credits and reuse".
+
+This license was chosen on 2026-12-19, replacing CC BY-NC-SA 4.0. Copies
+obtained while CC BY-NC-SA 4.0 applied keep those terms, since Creative
+Commons licenses cannot be withdrawn from copies already received.
