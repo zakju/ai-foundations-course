@@ -66,4 +66,8 @@ Import the `.apkg` into Anki. Re-importing an updated build updates cards and ke
 - [ ] Part 1 diagnostic
 - [ ] Study
 
+## License and credits
+
+Lessons, cards, diagrams and documents: [CC BY 4.0](LICENSE-CONTENT.md). Code: [MIT](LICENSE). The course builds on MIT OpenCourseWare 18.05 and 18.06 and on *Mathematics for Machine Learning* by Deisenroth, Faisal and Ong, which are linked, not copied; see [Credits and reuse](docs/sources.md#credits-and-reuse).
+
 *Built with AI assistance; see [docs/ai-use.md](docs/ai-use.md).*

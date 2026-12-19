@@ -10,3 +10,17 @@ Lessons cite these by short name. Third-party material is linked, not copied.
 | **ETS** | ETS, [GRE General Test structure](https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html) | The GRE note in the README | |
 
 Readings are named by their numbers in 18.05 (for example "18.05 reading 3") and by chapter and section title in MML (for example "MML ch. 3, Orthogonal Projections").
+
+## Credits and reuse
+
+The lessons, exercises, cards and diagrams are original work. They teach the same mathematics the sources cover, in their own words, with their own examples and problems. Before publication the repository was checked for copied text, problems or figures from the sources; none was found. The sources are cited by reading number, chapter and section title only.
+
+| Source | Terms | How this repository uses it |
+|---|---|---|
+| MIT OpenCourseWare 18.05 and 18.06 | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | Linked and cited only. Problem sets and exams are downloaded by the learner, not copied here. Any MIT material ever copied into the repository must credit MIT OpenCourseWare and the course, stay non-commercial, carry the same license, and sit in its own clearly marked folder, apart from the original work. |
+| *Mathematics for Machine Learning* | Copyright the authors, published by Cambridge University Press; the PDF is free to read from the book site | Linked and cited only. No PDF, passages, exercises or figures are included. |
+| ETS GRE test structure page | Copyright ETS | Linked only. |
+
+Software used by the build (not included in the repository): [NumPy](https://numpy.org/) (BSD), [Matplotlib](https://matplotlib.org/) (Matplotlib license), [genanki](https://github.com/kerrickstaley/genanki) (MIT) and [PyYAML](https://pyyaml.org/) (MIT).
+
+The license for this repository's own work is in [LICENSE-CONTENT.md](../LICENSE-CONTENT.md) and [LICENSE](../LICENSE).

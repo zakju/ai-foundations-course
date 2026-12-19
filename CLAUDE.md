@@ -21,7 +21,8 @@ A self-built refresher course in the math behind machine learning (probability a
 The repository is private while it is built and is meant to become public, so nothing goes in that could be used against the owner or the project:
 
 - No account names, addresses, school records, grades or other personal information
-- Third-party material (MIT OpenCourseWare, the *Mathematics for Machine Learning* book) is linked, not copied. Exam and problem-set files stay on the owner's machine.
+- Third-party material (MIT OpenCourseWare, the *Mathematics for Machine Learning* book) is linked, not copied: write lessons, examples and problems in original words. Exam and problem-set files stay on the owner's machine. The terms and the rule for any future copied MIT material are in [docs/sources.md](docs/sources.md#credits-and-reuse).
+- Original work is licensed CC BY 4.0 (content) and MIT (code); see [LICENSE-CONTENT.md](LICENSE-CONTENT.md).
 
 ## Repository-specific rules
 

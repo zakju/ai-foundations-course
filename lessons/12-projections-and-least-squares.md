@@ -72,7 +72,7 @@ $$\hat{\mathbf{w}} = \arg\min_{\mathbf{w}} \|X\mathbf{w} - \mathbf{y}\|^2 \quad\
 ## Practice
 
 - **Exercise (build 1):** [12_projections_and_least_squares.py](../exercises/12_projections_and_least_squares.py)
-- **Problems:** MML ch. 3 exercises on projections, ch. 9 on linear regression, and the 18.05 problems for reading 25
+- **Problems:** MML ch. 3 exercises on projections, and the 18.05 problems for reading 25 (MML ch. 9 has no exercises)
 - **Cards:** [cards/12-projections-and-least-squares.yaml](../cards/12-projections-and-least-squares.yaml)
 
 **Sources:** MML ch. 3 and 9; 18.05 reading 25.

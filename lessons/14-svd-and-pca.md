@@ -78,7 +78,7 @@ This is the same as the eigendecomposition of the covariance matrix $C = X_c^\to
 ## Practice
 
 - **Exercise (build 2):** [14_svd_and_pca.py](../exercises/14_svd_and_pca.py)
-- **Problems:** MML ch. 4 exercises on the SVD, ch. 10 on PCA
+- **Problems:** MML ch. 4 exercises on the SVD and matrix approximation (MML ch. 10 has no exercises; the PCA practice is the build)
 - **Cards:** [cards/14-svd-and-pca.yaml](../cards/14-svd-and-pca.yaml)
 
 **Sources:** MML ch. 4 and 10. Reconstruction-error anomaly detection is a standard application.
