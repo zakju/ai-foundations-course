@@ -5,6 +5,7 @@ site shows into build/site_src/ (gitignored) and adapts them for MkDocs:
 
 - links to files the site doesn't include (exercises, cards, LICENSE, ...) point to GitHub
 - links to a folder point to that folder's README
+- the lessons overview (lessons/README.md) is the home page; the repository README is not part of the site
 - <details> answer blocks become collapsible admonitions
 - lines marked <!-- repo-only --> (such as the link to the website itself) are dropped
 
@@ -19,8 +20,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "build" / "site_src"
 REPO = "https://github.com/zakju/ai-foundations-course"
 
+HOME = "lessons/README.md"  # becomes the site's index.md
 PAGES = [
-    "README.md",
     "lessons/*.md",
     "docs/*.md",
     "exercises/README.md",
@@ -41,6 +42,10 @@ def site_files():
     return {p.relative_to(ROOT).as_posix() for p in files}
 
 
+def dest_of(page):
+    return "index.md" if page == HOME else page
+
+
 def rewrite_link(target, page, pages):
     if re.match(r"[a-z]+:", target) or target.startswith("#"):
         return target
@@ -53,7 +58,7 @@ def rewrite_link(target, page, pages):
         else:
             return f"{REPO}/tree/main/{resolved}" + (f"#{anchor}" if anchor else "")
     if resolved in pages or resolved.startswith("lessons/images/"):
-        rel = posixpath.relpath(resolved, posixpath.dirname(page) or ".")
+        rel = posixpath.relpath(dest_of(resolved), posixpath.dirname(dest_of(page)) or ".")
         return rel + (f"#{anchor}" if anchor else "")
     return f"{REPO}/blob/main/{resolved}" + (f"#{anchor}" if anchor else "")
 
@@ -73,7 +78,7 @@ def main():
         text = LINK.sub(lambda m: m.group(1) + rewrite_link(m.group(2), page, pages) + m.group(3), text)
         text = DETAILS.sub(details_to_admonition, text)
         text = "\n".join(l for l in text.split("\n") if not l.rstrip().endswith("<!-- repo-only -->"))
-        dest = OUT / page
+        dest = OUT / dest_of(page)
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(text, encoding="utf-8")
     for pattern in ASSETS:

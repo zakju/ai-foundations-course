@@ -56,9 +56,8 @@ extra_css:
   - stylesheets/extra.css
 
 nav:
-  - Home: README.md
+  - Overview: index.md
   - Lessons:
-      - Overview: lessons/README.md
       - "Part 1: Probability and statistics":
           - "1. Counting and probability": lessons/01-counting-and-probability.md
           - "2. Conditional probability and Bayes' rule": lessons/02-conditional-probability-and-bayes.md
