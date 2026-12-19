@@ -3,7 +3,7 @@
 One Python exercise per unit. Each file has functions to fill in (marked `TODO`) and a `check()` that tests them:
 
 ```sh
-pip install -r build/requirements.txt
+pip install -r requirements.txt   # see Setup in the main README
 python exercises/01_counting_and_probability.py    # "All checks passed" when done
 ```
 

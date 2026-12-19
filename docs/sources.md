@@ -21,6 +21,6 @@ The lessons, exercises, cards and diagrams are original work. They teach the sam
 | *Mathematics for Machine Learning* | Copyright the authors, published by Cambridge University Press; the PDF is free to read from the book site | Linked and cited only. No PDF, passages, exercises or figures are included. |
 | ETS GRE test structure page | Copyright ETS | Linked only. |
 
-Software used by the build (not included in the repository): [NumPy](https://numpy.org/) (BSD), [Matplotlib](https://matplotlib.org/) (Matplotlib license), [genanki](https://github.com/kerrickstaley/genanki) (MIT) and [PyYAML](https://pyyaml.org/) (MIT).
+Software the course and its build use (installed separately, not included in the repository): [NumPy](https://numpy.org/) (BSD), [Matplotlib](https://matplotlib.org/) (Matplotlib license), [Jupyter](https://jupyter.org/) (BSD), [genanki](https://github.com/kerrickstaley/genanki) (MIT) and [PyYAML](https://pyyaml.org/) (MIT).
 
 This repository's own work is licensed CC BY-NC-SA 4.0, content and code alike ([LICENSE](../LICENSE)). The owner chose these terms on 2026-12-19, replacing a draft that put content under CC BY 4.0 and code under MIT. Because they match MIT OpenCourseWare's terms, MIT material copied in under the rule above would also be license-compatible, though it still needs its own folder and credit.

@@ -47,7 +47,26 @@ The unit list is in [lessons/README.md](lessons/README.md) and the sources in [d
 | [docs/](docs/) | Methodology, sources, AI use |
 | [build/](build/README.md) | Deck build, figure and exercise generators, checks |
 
+## Setup
+
+**Required:** Python 3.10 or newer, plus the packages in [requirements.txt](requirements.txt): NumPy, Matplotlib and Jupyter.
+
+```sh
+python -m venv .venv
+.venv\Scripts\activate          # Windows; on macOS or Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python exercises/01_counting_and_probability.py
+```
+
+**Recommended editor:** [VS Code](https://code.visualstudio.com/) with the Python and Jupyter extensions. Exercises are plain `.py` files: run one with the Run button, or load it into a notebook with `%run exercises/01_counting_and_probability.py` to experiment and plot next to it. Any editor that runs Python works.
+
+**No-install alternative:** [Google Colab](https://colab.research.google.com/) runs notebooks in the browser with NumPy and Matplotlib preinstalled. Upload an exercise file and `%run` it. Check that `numpy.__version__` is 2.0 or newer, or run `!pip install -U numpy`.
+
+**Anki:** import `ai-foundations.apkg` (see Build) into [Anki](https://apps.ankiweb.net/).
+
 ## Build
+
+For changing the course rather than studying it:
 
 ```sh
 pip install -r build/requirements.txt

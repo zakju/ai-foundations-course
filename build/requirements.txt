@@ -1,4 +1,4 @@
+# What rebuilding the deck, exercises and diagrams needs, on top of the course requirements
+-r ../requirements.txt
 genanki>=0.13
 PyYAML>=6.0
-numpy>=2.0
-matplotlib>=3.8

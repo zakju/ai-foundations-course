@@ -1,0 +1,4 @@
+# What the course needs (Python 3.10 or newer). Install: pip install -r requirements.txt
+numpy>=2.0        # exercises (np.trapezoid needs NumPy 2)
+matplotlib>=3.8   # plotting while experimenting; also draws the lesson diagrams
+jupyter>=1.0      # notebooks for experimenting next to the exercises
