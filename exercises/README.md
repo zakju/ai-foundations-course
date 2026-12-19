@@ -3,7 +3,6 @@
 One Python exercise per unit. Each file has functions to fill in (marked `TODO`) and a `check()` that tests them:
 
 ```sh
-pip install -r requirements.txt   # see Setup in the main README
 python exercises/01_counting_and_probability.py    # "All checks passed" when done
 ```
 
@@ -30,3 +29,19 @@ python exercises/01_counting_and_probability.py    # "All checks passed" when do
 | 14 | [14_svd_and_pca.py](14_svd_and_pca.py) | **Build 2:** PCA via the SVD, low-rank approximation |
 | 15 | [15_derivatives_and_gradients.py](15_derivatives_and_gradients.py) | Numerical gradient check, MSE and log-loss gradients |
 | 16 | [16_gradient_descent.py](16_gradient_descent.py) | **Build 3:** gradient descent, logistic regression on toy login data |
+
+## Setup
+
+**Required:** Python 3.10 or newer, plus the packages in [requirements.txt](../requirements.txt): NumPy, Matplotlib and Jupyter.
+
+```sh
+python -m venv .venv
+.venv\Scripts\activate          # Windows; on macOS or Linux: source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+**Recommended editor:** [VS Code](https://code.visualstudio.com/) with the Python and Jupyter extensions. Run an exercise with the Run button, or load it into a notebook with `%run exercises/01_counting_and_probability.py` to experiment and plot next to it. Any editor that runs Python works.
+
+**No-install alternative:** [Google Colab](https://colab.research.google.com/) runs notebooks in the browser with NumPy and Matplotlib preinstalled. Upload an exercise file and `%run` it. Check that `numpy.__version__` is 2.0 or newer, or run `!pip install -U numpy`.
+
+**Anki deck:** build `dist/ai-foundations.apkg` as described in [build/](../build/README.md) and import it into [Anki](https://apps.ankiweb.net/). Re-importing an updated build keeps review history.

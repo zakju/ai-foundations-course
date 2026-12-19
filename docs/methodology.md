@@ -1,6 +1,6 @@
 # Methodology
 
-**Goal:** see [Goal](../README.md#goal) in the README.
+**Goal:** see [Goal and how it's measured](../README.md#goal-and-how-its-measured) in the README.
 
 ## How this differs from the other courses
 
@@ -69,4 +69,12 @@ Pace changes with available time and priority, so the course has no calendar. Tw
 - **Active weeks:** work through units with the loop above. A unit takes roughly 2–4 hours when studied in full and under an hour when skimmed.
 - **Busy weeks:** Anki reviews only (about 5–15 minutes a day), so nothing learned is lost while school comes first.
 
-Study time is logged weekly in the [error log](../error-log/README.md#study-time), because it is one of the [course measures](../README.md#evaluating-the-course).
+Study time is logged weekly in the [error log](../error-log/README.md#study-time), because it is one of the [course measures](../README.md#goal-and-how-its-measured).
+
+## Lesson format
+
+Each lesson opens with a concrete question, builds the idea from intuition and a picture before the formula, explains why each step works, works examples by hand, and returns to answer the question. On 2026-12-19 the owner asked for this fuller format; it replaced short refresher lessons.
+
+## GRE
+
+Most of GRE Quant (arithmetic, algebra, data analysis, probability) is covered along the way. If a target program requires the GRE, a free official POWERPREP practice test ([ETS](https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html)) shows what is left.

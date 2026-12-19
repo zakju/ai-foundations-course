@@ -1,6 +1,6 @@
 # Lessons
 
-One lesson per unit, written for understanding rather than quick review. Each lesson opens with *The question*, a concrete problem the unit answers; builds the idea from intuition and a picture before the formula; explains why each step works; works examples by hand; gives a short *Try it* snippet in Python; and returns to answer the question. It ends with *Where it shows up*, a *Must know* box, *Common traps*, self-check questions (answers hidden) and links to the unit's exercise and cards. The [methodology](../docs/methodology.md#the-loop-for-each-part) says when to skim a lesson and when to study it in full. (On 2026-12-19 the owner asked for this fuller format; it replaced short refresher lessons.)
+One lesson per unit, written to build understanding: each starts from a real question and works up to the formula. It ends with a *Must know* box, common traps and self-check questions with hidden answers. The [methodology](../docs/methodology.md#lesson-format) describes the format.
 
 | Unit | Lesson | Follows |
 |---|---|---|
@@ -31,4 +31,4 @@ Lesson, card file and exercise share the unit number. The unit list itself lives
 - Every lesson names the source readings it follows ([docs/sources.md](../docs/sources.md)). Anything else is marked as a standard result or an illustration.
 - Drafted with AI assistance ([docs/ai-use.md](../docs/ai-use.md)). If a lesson disagrees with its source, the source wins and the lesson gets fixed.
 - Diagrams in [images/](images/) are drawn by [build/make_figures.py](../build/make_figures.py), so they can be changed by editing code.
-- Math is written in LaTeX between dollar signs, which GitHub renders.
+- Math is written in LaTeX between dollar signs. It renders best on the [course website](https://zakju.github.io/ai-foundations-course/).
