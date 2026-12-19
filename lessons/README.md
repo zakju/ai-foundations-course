@@ -31,4 +31,4 @@ Lesson, card file and exercise share the unit number. The unit list itself lives
 - Every lesson names the source readings it follows ([docs/sources.md](../docs/sources.md)). Anything else is marked as a standard result or an illustration.
 - Drafted with AI assistance ([docs/ai-use.md](../docs/ai-use.md)). If a lesson disagrees with its source, the source wins and the lesson gets fixed.
 - Diagrams in [images/](images/) are drawn by [build/make_figures.py](../build/make_figures.py), so they can be changed by editing code.
-- Math is written in LaTeX between dollar signs. It renders best on the [course website](https://zakju.github.io/ai-foundations-course/).
+- Math is written in LaTeX between dollar signs. It renders best on the [course website](https://zakju.github.io/ai-foundations-course/). <!-- repo-only -->
