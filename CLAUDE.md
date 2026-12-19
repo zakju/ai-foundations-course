@@ -1,6 +1,6 @@
 # AI Foundations Course: Instructions for Claude
 
-A self-built course in the math behind machine learning (probability and statistics, linear algebra, gradients), practiced in Python, with lessons, an Anki deck and an error log. The structure is set by the study goals, not the engineering methodology of the project repositories.
+A self-built course in the math behind machine learning (probability and statistics, linear algebra, gradients), practiced in Python, with lessons, exercises and an Anki deck. The structure is set by the study goals, not the engineering methodology of the project repositories.
 
 ## Working rules
 

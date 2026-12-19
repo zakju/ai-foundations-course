@@ -8,7 +8,6 @@ python exercises/01_counting_and_probability.py    # "All checks passed" when do
 
 - Work in the file in this folder. Look at [solutions/](solutions/) only after the checks pass, or after a real attempt.
 - Many checks compare a from-scratch answer with a simulation or a NumPy built-in, so a passing check means the math and the code agree.
-- A miss caused by the code rather than the math is still logged in the [error log](../error-log/README.md), with cause *Code*.
 - The blank files are generated from the solutions by `build/make_exercises.py`. To restart an exercise, run it again (it overwrites the work in this folder).
 
 | Unit | Exercise | Builds |

@@ -80,7 +80,6 @@ nav:
           - "16. Gradient descent": lessons/16-gradient-descent.md
   - Practice:
       - Exercises: exercises/README.md
-      - Error log: error-log/README.md
   - About:
       - Methodology: docs/methodology.md
       - Sources and credits: docs/sources.md
