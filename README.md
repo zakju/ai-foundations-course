@@ -1,5 +1,7 @@
 # AI Foundations Course
 
+**[Read the course as a website →](https://zakju.github.io/ai-foundations-course/)** Lessons with rendered math, diagrams, search and dark mode. The link is also under *About* at the top right of the repository page. How the site is built: [build/README.md](build/README.md#website).
+
 A self-built course in the math behind machine learning: **probability and statistics**, then **linear algebra**, then **gradients**, each practiced in Python. It prepares for a master's program in AI or cybersecurity, where these subjects are the usual prerequisites and where anomaly detection, threat analytics and ML-based security all rely on them.
 
 Both statistics and linear algebra were taken years ago, so the lessons rebuild each idea instead of assuming it is remembered: they start from a concrete question, explain the idea in plain words and pictures before the formula, show why each step works and work examples by hand (see [lessons/](lessons/README.md)). A diagnostic exam at the start of each part still decides which units are skimmed and which are studied in full.
@@ -31,8 +33,6 @@ Each of the 16 units has a short lesson with diagrams, a Python exercise with bu
 | 1. Probability and statistics | 1–8 | MIT 18.05 |
 | 2. Linear algebra | 9–14 | *Mathematics for Machine Learning*, chapters 2–4 and 10; MIT 18.06 exams |
 | 3. Gradients | 15–16 | *Mathematics for Machine Learning*, chapters 5 and 7 |
-
-**Website:** the lessons can also be read as a website, with rendered math, search and dark mode, at [zakju.github.io/ai-foundations-course](https://zakju.github.io/ai-foundations-course/) (how it is built: [build/README.md](build/README.md#website)).
 
 The unit list is in [lessons/README.md](lessons/README.md) and the sources in [docs/sources.md](docs/sources.md).
 
