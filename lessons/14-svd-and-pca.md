@@ -2,76 +2,131 @@
 
 **Part 2, unit 14.** Follows MML ch. 4 (Singular Value Decomposition; Matrix Approximation) and ch. 10 (Dimensionality Reduction with Principal Component Analysis). See [sources](../docs/sources.md).
 
-**After this unit you can:** read a singular value decomposition, make the best low-rank approximation of a matrix, and run PCA from scratch: center, decompose, choose $k$, project and reconstruct. This is **build 2** of the course.
+**After this unit you can:** read any matrix as rotate–stretch–rotate, make the best low-rank approximation of a matrix, and run PCA from scratch: center, decompose, choose how many components to keep, project and reconstruct. This is **build 2** of the course.
 
-## 1. The SVD
+## The question
 
-**Every** matrix $A$ ($m \times n$), square or not, symmetric or not, factors as
+Network flows are described by 40 features each. Many of those features move together (bytes and packets, for instance), so the data probably has far fewer than 40 **real** directions of variation. How do you find those few directions? And once you have them, how could they flag a flow that doesn't behave like normal traffic?
+
+The tool is the singular value decomposition (SVD), and its most famous application, principal component analysis (PCA).
+
+## 1. The SVD: every matrix is rotate, stretch, rotate
+
+[Unit 13](13-eigenvalues-and-eigenvectors.md)'s eigendecomposition has two limits: it needs a square matrix, and only symmetric matrices get the nice perpendicular version. The **singular value decomposition** has no such limits. **Every** matrix $A$ ($m \times n$), of any shape, can be written as
 
 $$A = U\Sigma V^\top$$
 
-- $V$ ($n \times n$, orthogonal): input directions, the **right singular vectors**
-- $\Sigma$ ($m \times n$, diagonal): **singular values** $\sigma_1 \ge \sigma_2 \ge \cdots \ge 0$
-- $U$ ($m \times m$, orthogonal): output directions, the **left singular vectors**
+Read it right to left, as three steps applied to a vector:
 
-Geometrically: **rotate, stretch along the axes, rotate.** A circle becomes an ellipse whose semi-axes are the $\sigma_i$.
+1. $V^\top$: **rotate** (an orthogonal matrix: no stretching, no distortion).
+2. $\Sigma$ (capital sigma): **stretch** along the coordinate axes, by amounts $\sigma_1 \ge \sigma_2 \ge \cdots \ge 0$, the **singular values**.
+3. $U$: **rotate** again (into the output space).
 
 ![The unit circle under V transpose (rotate), Sigma (stretch to an axis-aligned ellipse) and U (rotate): the result is A applied to the circle](images/svd-steps.svg)
 
-**Link to eigenvalues:** the $\mathbf{v}_i$ are eigenvectors of $A^\top A$, the $\mathbf{u}_i$ are eigenvectors of $AA^\top$, and $\sigma_i^2$ are their eigenvalues. The rank equals the number of nonzero $\sigma_i$.
+Follow the circle: the first rotation doesn't change its shape; the stretch turns it into an ellipse along the axes; the last rotation tilts the ellipse into place. So **every linear transformation turns circles into ellipses**, and the singular values are the ellipse's semi-axis lengths. Any matrix, however complicated it looks, is just this.
 
-## 2. Low-rank approximation
+**Names:** columns of $V$ are the **right singular vectors** (input directions); columns of $U$ are the **left singular vectors** (output directions). The SVD pairs them up: $A\mathbf{v}_i = \sigma_i\mathbf{u}_i$. "Input direction $\mathbf{v}_i$ comes out as output direction $\mathbf{u}_i$, stretched by $\sigma_i$."
 
-Write $A$ as a sum of rank-1 pieces, $A = \sum_i \sigma_i\mathbf{u}_i\mathbf{v}_i^\top$, and keep the $k$ largest:
+**Link to eigenvalues:** the $\mathbf{v}_i$ are eigenvectors of $A^\top A$, the $\mathbf{u}_i$ are eigenvectors of $AA^\top$, and $\sigma_i^2$ are their eigenvalues. The **rank** is the number of nonzero singular values: directions with $\sigma = 0$ are crushed.
+
+## 2. Low-rank approximation: keep the big pieces
+
+Multiply the SVD out, and $A$ becomes a sum of simple pieces, each a single input direction mapped to a single output direction:
+
+$$A = \sigma_1\mathbf{u}_1\mathbf{v}_1^\top + \sigma_2\mathbf{u}_2\mathbf{v}_2^\top + \cdots$$
+
+Each piece is a **rank-1** matrix (every row is a multiple of every other row). The pieces are ordered by importance: $\sigma_1$ is the biggest.
+
+Now drop the small ones and keep only the first $k$:
 
 $$A_k = \sum_{i=1}^{k}\sigma_i\mathbf{u}_i\mathbf{v}_i^\top$$
 
-**Eckart–Young:** $A_k$ is the **best** rank-$k$ approximation, and its error is $\|A - A_k\|_F = \sqrt{\sigma_{k+1}^2 + \cdots}$. When the singular values drop fast, a few pieces capture almost everything. That's how compression, denoising and recommender systems work.
+**Eckart–Young theorem:** $A_k$ is the **best possible** rank-$k$ approximation of $A$. No other rank-$k$ matrix is closer. The error is exactly the size of what was dropped:
 
-## 3. PCA
+$$\|A - A_k\|_F = \sqrt{\sigma_{k+1}^2 + \sigma_{k+2}^2 + \cdots}$$
 
-Given data $X$ ($n$ samples × $d$ features):
+($\|\cdot\|_F$, the **Frobenius norm**, treats the matrix as one long vector and takes its length.)
 
-1. **Center:** subtract each column's mean. **Standardize** too (divide by each column's standard deviation) if features are in different units.
-2. **Decompose:** take the SVD of the centered $X_c = U\Sigma V^\top$. The rows of $V^\top$ are the **principal components**, the orthogonal directions of greatest variance.
-3. **Variance:** component $i$ explains variance $\sigma_i^2/(n-1)$. Choose $k$ by the **explained-variance ratio**, often enough to reach 90–99%.
-4. **Project:** $Z = X_cV_k$ gives the $k$-dimensional coordinates.
-5. **Reconstruct:** $\hat{X} = ZV_k^\top + \text{mean}$ is the best rank-$k$ version of the data.
+**Why this matters:** in real data the singular values often drop fast. Then a handful of pieces capture almost everything, and the rest is mostly noise. Storing $k$ pieces instead of the full matrix is **compression**; dropping the small pieces is **denoising**. A movie-ratings matrix with millions of entries might be well described by 50 pieces, which is the idea behind classic recommender systems.
+
+## 3. PCA: the directions where data varies most
+
+**Principal component analysis** applies the SVD to a data matrix $X$ ($n$ samples as rows, $d$ features as columns) to find the directions in feature space along which the data spreads out most.
 
 ![A tilted 2-D cloud with PC1 along its long axis and PC2 across it; PC1 explains 92% of the variance](images/pca.svg)
 
-This is the same as the eigendecomposition of the covariance matrix $C = X_c^\top X_c/(n-1)$, whose eigenvectors are the components and eigenvalues the variances ([unit 13](13-eigenvalues-and-eigenvectors.md)). The SVD route is more accurate, because it never forms $X^\top X$.
+The cloud above is tilted: neither original feature lines up with its long axis. PCA finds that long axis (PC1) and the perpendicular one (PC2). Measured along PC1, the data varies a lot; along PC2, hardly at all. So one number per point, its PC1 coordinate, captures 92% of the variation.
+
+### The steps
+
+1. **Center:** subtract each column's mean, so the cloud sits at the origin. If features are in different units (bytes versus counts), also **standardize**: divide each column by its standard deviation, so no feature dominates just because of its units.
+2. **Decompose:** take the SVD of the centered data, $X_c = U\Sigma V^\top$.
+3. **Read the components:** the rows of $V^\top$ are the **principal components**: perpendicular unit directions in feature space, ordered by how much the data spreads along them.
+4. **Measure the spread:** the variance along component $i$ is $\sigma_i^2/(n-1)$. Divide by the total to get each component's **explained-variance ratio**.
+5. **Choose $k$:** keep enough components to explain most of the variance, often 90–99%.
+6. **Project:** $Z = X_cV_k$ gives each sample's $k$ coordinates along the top components: the compressed data.
+7. **Reconstruct:** $\hat{X} = ZV_k^\top + \text{mean}$ maps back to the original features. By Eckart–Young, it's the best rank-$k$ version of the data.
+
+**Same thing, another way:** the principal components are the eigenvectors of the covariance matrix $C = X_c^\top X_c/(n-1)$, and its eigenvalues are the variances. The SVD route gives the same answer more accurately, because it never forms $X^\top X$, which squares rounding errors.
+
+### Worked example (small)
+
+Suppose PCA on 50 features gives component variances 40, 30, 15, 10, 5, and then nearly zero. The total is 100. Cumulative explained variance: 40%, 70%, 85%, 95%, 100%. Four components keep 95%: the data is essentially 4-dimensional, not 50.
+
+## 4. Anomaly detection with PCA
+
+Here's the security payoff. Fit PCA on **normal** traffic and keep the top $k$ components. They describe the patterns normal traffic follows (bytes rise with packets, and so on).
+
+For a new flow, project it onto those components and reconstruct it. A normal flow follows the usual patterns, so it reconstructs well. An unusual flow, say bytes without matching packets, breaks the patterns, so part of it lies **outside** the space the components describe, and that part is lost in reconstruction. The **reconstruction error** $\|\mathbf{x} - \hat{\mathbf{x}}\|$ is an anomaly score.
+
+## Try it
+
+```python
+import numpy as np
+rng = np.random.default_rng(0)
+t = rng.normal(size=500)
+X = np.column_stack([t, 2 * t, -t]) + rng.normal(0, 0.1, (500, 3))   # 3 features, really 1 direction
+Xc = X - X.mean(axis=0)
+U, S, Vt = np.linalg.svd(Xc, full_matrices=False)
+print(S**2 / (S**2).sum())    # about [0.998, 0.001, 0.001]: one direction explains almost everything
+print(Vt[0])                  # close to ±(1, 2, -1) / √6
+```
+
+## Back to the question
+
+Center and standardize the 40 features, take the SVD, and look at the explained-variance ratios: the few components that cover most of the variance are the real directions of variation. To flag unusual flows, fit those components on normal traffic and score each new flow by how badly it reconstructs. The exercise builds the whole pipeline.
 
 ## Where it shows up
 
-- ML: dimensionality reduction before a model, visualization (2 components), denoising, the pseudo-inverse $A^+ = V\Sigma^+U^\top$ for least squares, and latent semantic analysis.
-- Security: **anomaly detection by reconstruction error.** Fit PCA on normal traffic. A new sample that reconstructs badly (a large $\|x - \hat{x}\|$) doesn't follow the normal patterns.
+- **ML:** dimensionality reduction before modeling, visualization (plot the top 2 components), denoising, compression, the pseudo-inverse $A^+ = V\Sigma^+U^\top$ for least squares, and latent semantic analysis of text.
+- **Security:** reconstruction-error anomaly detection, and compact representations of high-dimensional telemetry.
 
 ## Must know
 
-> - $A = U\Sigma V^\top$ for every matrix: rotate, stretch, rotate
+> - $A = U\Sigma V^\top$ for every matrix: rotate, stretch, rotate; circles become ellipses
 > - $\sigma_i^2$ = eigenvalues of $A^\top A$; rank = number of nonzero $\sigma_i$
-> - Best rank-$k$: keep the $k$ largest; error $= \sqrt{\sum_{i>k}\sigma_i^2}$ (Eckart–Young)
+> - Best rank-$k$: keep the $k$ largest pieces; error $= \sqrt{\sum_{i>k}\sigma_i^2}$ (Eckart–Young)
 > - PCA: center (and scale), SVD, components = rows of $V^\top$, variance $\sigma_i^2/(n-1)$
 > - Choose $k$ by explained-variance ratio; reconstruction error flags anomalies
 
 ## Common traps
 
 - Forgetting to center, so the first component points at the mean instead of along the spread.
-- Running PCA on unscaled features, where "bytes" dominates "packet count" only because of its units.
-- Reading components as causes. They are directions of variance, and the sign is arbitrary.
+- Running PCA on unscaled features, where the feature with the biggest units wins.
+- Reading components as causes. They are directions of variance, and their sign is arbitrary.
 
 ## Self-check
 
 1. A matrix has singular values 10, 5, 0.1 and 0. What is its rank? What is the error of its best rank-2 approximation?
-2. PCA on 50 features gives variances 40, 30, 15, 10, 5 and then near 0. How many components keep 95%?
-3. Why does PCA without centering give a misleading first component?
+2. Why does PCA without centering give a misleading first component?
+3. A flow has a large PCA reconstruction error but ordinary values in each feature separately. How can that be?
 
 <details><summary>Answers</summary>
 
 1. Rank 3. The error is $\sqrt{0.1^2 + 0^2} = 0.1$.
-2. The total is 100. The first four give 95%, so 4.
-3. The first direction then mostly points at the data's mean, away from the origin, not along the direction where the data varies.
+2. The first direction then mostly points from the origin to the data's mean, not along the direction where the data varies.
+3. Each value is normal on its own, but their **combination** breaks the usual relationships between features (say, many bytes with few packets). PCA captures those relationships; single-feature thresholds don't.
 
 </details>
 

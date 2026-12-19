@@ -1,6 +1,6 @@
 # Lessons
 
-One short lesson per unit. Each one is a refresher: it states what the unit teaches, works the key ideas with examples, and ends with a *Must know* box, *Common traps*, self-check questions (answers hidden) and links to the unit's exercise and cards. The [methodology](../docs/methodology.md#the-loop-for-each-part) says when to skim a lesson and when to study it in full.
+One lesson per unit, written for understanding rather than quick review. Each lesson opens with *The question*, a concrete problem the unit answers; builds the idea from intuition and a picture before the formula; explains why each step works; works examples by hand; gives a short *Try it* snippet in Python; and returns to answer the question. It ends with *Where it shows up*, a *Must know* box, *Common traps*, self-check questions (answers hidden) and links to the unit's exercise and cards. The [methodology](../docs/methodology.md#the-loop-for-each-part) says when to skim a lesson and when to study it in full. (On 2026-12-19 the owner asked for this fuller format; it replaced short refresher lessons.)
 
 | Unit | Lesson | Follows |
 |---|---|---|

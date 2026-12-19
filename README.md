@@ -1,8 +1,8 @@
 # AI Foundations Course
 
-A self-built refresher course in the math behind machine learning: **probability and statistics**, then **linear algebra**, then **gradients**, each practiced in Python. It prepares for a master's program in AI or cybersecurity, where these subjects are the usual prerequisites and where anomaly detection, threat analytics and ML-based security all rely on them.
+A self-built course in the math behind machine learning: **probability and statistics**, then **linear algebra**, then **gradients**, each practiced in Python. It prepares for a master's program in AI or cybersecurity, where these subjects are the usual prerequisites and where anomaly detection, threat analytics and ML-based security all rely on them.
 
-The course is a refresher: both statistics and linear algebra were taken years ago. A diagnostic exam at the start of each part decides which units are skimmed and which are studied in full.
+Both statistics and linear algebra were taken years ago, so the lessons rebuild each idea instead of assuming it is remembered: they start from a concrete question, explain the idea in plain words and pictures before the formula, show why each step works and work examples by hand (see [lessons/](lessons/README.md)). A diagnostic exam at the start of each part still decides which units are skimmed and which are studied in full.
 
 ## Goal
 

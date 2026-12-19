@@ -9,7 +9,7 @@ The Part 107 and ham courses prepare for a pass/fail exam with a fixed question 
 - **Practice problems are the core of the course,** not just a check, because solving problems is the skill being trained.
 - **Anki holds only what has to be recalled on demand:** formulas, definitions and the "when to use what" facts. It never holds worked problems.
 - **An error log decides what gets more study.** Every missed problem is logged with its cause, and a mistake that happens a second time becomes a card or a note in the lesson.
-- **Diagnostics decide what gets skipped.** A refresher should not reteach what is still known.
+- **Lessons aim for understanding; diagnostics decide what gets skipped.** Each lesson builds its ideas from intuition (see [lessons/](../lessons/README.md)), but a unit the diagnostic shows is still known is skimmed, not retaught.
 
 ## The loop for each part
 
@@ -18,7 +18,7 @@ The Part 107 and ham courses prepare for a pass/fail exam with a fixed question 
    - all correct → **skim**: read the lesson's *Must know* box, do the self-check and the exercise, unlock its cards
    - any miss → **study**: the full lesson, the source reading it names, the exercise and the practice problems
 3. **Work the units in order.** For each unit:
-   1. Read the lesson (15–30 minutes). Go to the named source reading only where the lesson is not enough.
+   1. Read the lesson (30–60 minutes). Go to the named source reading only where the lesson is not enough.
    2. Do the self-check questions without looking.
    3. Do the Python exercise until its checks pass (see [exercises/](../exercises/README.md)).
    4. Do the practice problems the lesson lists from the source's problem sets or chapter exercises, and mark them.

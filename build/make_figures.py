@@ -538,6 +538,106 @@ def sigmoid():
     save(fig, "sigmoid")
 
 
+# ---------------------------------------------------------------- intuition figures
+
+@figure
+def conditional_area():
+    from matplotlib.patches import Rectangle
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(9.5, 3.4))
+    for ax in (a1, a2):
+        ax.set_xlim(0, 10), ax.set_ylim(0, 6), ax.set_aspect("equal"), ax.axis("off")
+    a1.add_patch(Rectangle((0, 0), 10, 6, fc="#f4f6f7", ec=GREY, lw=1.5))
+    a1.add_patch(Rectangle((5, 0), 5, 6, fc=BLUE, alpha=0.25, ec=BLUE, lw=2))
+    a1.add_patch(Rectangle((3, 2), 5, 4, fc=RED, alpha=0.25, ec=RED, lw=2))
+    a1.text(8.6, 0.5, "B", color=BLUE, fontsize=16, weight="bold")
+    a1.text(3.3, 5.3, "A", color=RED, fontsize=16, weight="bold")
+    a1.text(5.2, 2.3, "A∩B", fontsize=11)
+    a1.set_title("Before: the whole space Ω\nP(A) = area of A ÷ area of Ω = 20/60 ≈ 0.33")
+    a2.add_patch(Rectangle((0, 0), 10, 6, fc="white", ec="#ddd", lw=1, ls="--"))
+    a2.add_patch(Rectangle((5, 0), 5, 6, fc=BLUE, alpha=0.25, ec=BLUE, lw=2))
+    a2.add_patch(Rectangle((5, 2), 3, 4, fc=RED, alpha=0.45, ec=RED, lw=2))
+    a2.text(5.2, 2.3, "A∩B", fontsize=11)
+    a2.text(8.6, 0.5, "B", color=BLUE, fontsize=16, weight="bold")
+    a2.text(0.4, 2.7, "ruled out\nonce B is\nknown", color=GREY, fontsize=10)
+    a2.set_title("After learning B happened: B is the new Ω\nP(A | B) = area of A∩B ÷ area of B = 12/30 = 0.4")
+    save(fig, "conditional-area")
+
+
+@figure
+def variance_spread():
+    x = np.linspace(-8, 8, 400)
+    fig, ax = plt.subplots(figsize=(7.5, 3))
+    for s, col, lab in ((1, BLUE, "σ = 1 (Var 1)"), (3, RED, "σ = 3 (Var 9)")):
+        ax.plot(x, normal_pdf(x, 0, s), color=col, lw=2.2, label=lab)
+    ax.annotate("", (3, 0.03), (0, 0.03), arrowprops=dict(arrowstyle="<->", color=RED))
+    ax.text(1.0, 0.045, "1σ", color=RED)
+    ax.annotate("", (1, 0.27), (0, 0.27), arrowprops=dict(arrowstyle="<->", color=BLUE))
+    ax.text(1.15, 0.26, "1σ", color=BLUE)
+    ax.axvline(0, color=GREY, ls=":")
+    ax.text(-3.2, 0.36, "same mean", color=GREY)
+    ax.set_yticks([]), ax.legend(frameon=False)
+    ax.set_title("Same expected value, different variance: variance measures spread")
+    save(fig, "variance-spread")
+
+
+@figure
+def lln_running_mean():
+    rng = np.random.default_rng(2)
+    fig, ax = plt.subplots(figsize=(7.5, 3.2))
+    n = np.arange(1, 1001)
+    for i, col in enumerate((BLUE, RED, GREEN, ORANGE)):
+        rolls = rng.integers(1, 7, 1000)
+        ax.plot(n, np.cumsum(rolls) / n, color=col, lw=1.3, alpha=0.85)
+    ax.plot(n, 3.5 + 1.71 * 2 / np.sqrt(n), color=GREY, ls="--", lw=1)
+    ax.plot(n, 3.5 - 1.71 * 2 / np.sqrt(n), color=GREY, ls="--", lw=1)
+    ax.axhline(3.5, color="black", lw=1)
+    ax.set_xscale("log"), ax.set_ylim(1, 6)
+    ax.set_xlabel("number of die rolls n (log scale)"), ax.set_ylabel("running average")
+    ax.set_title("Four runs of die rolls: every running average settles at 3.5\n(dashed: ±2 standard errors, shrinking like 1/√n)")
+    save(fig, "lln-running-mean")
+
+
+@figure
+def column_picture():
+    fig, ax = plt.subplots(figsize=(5.6, 4.2))
+    _plane(ax, (-0.5, 5.2, -0.5, 4.4))
+    a1, a2 = np.array([2, 1]), np.array([1, 2])
+    _vec(ax, a1, label="a₁ = (2, 1)", offset=(0.1, -0.35))
+    _vec(ax, a2, color=RED, label="a₂ = (1, 2)", offset=(-1.1, 0.15))
+    _vec(ax, 1 * a1, origin=(0, 0), color=BLUE, lw=3)
+    _vec(ax, 1 * a1, origin=1 * a1, color=BLUE, lw=3)
+    _vec(ax, a2, origin=2 * a1, color=RED, lw=3)
+    _vec(ax, (5, 4), color=GREEN, label="b = (5, 4)", offset=(-0.4, 0.15), lw=1.5)
+    ax.text(-0.3, 3.7, "2·a₁ + 1·a₂ = b, so x = (2, 1) solves Ax = b", fontsize=10.5)
+    ax.set_title("Column picture: Ax is a recipe mixing the columns")
+    save(fig, "column-picture")
+
+
+@figure
+def tangent_slope():
+    x = np.linspace(-0.3, 3, 300)
+    f = lambda t: 0.5 * t ** 3 - 1.5 * t ** 2 + 2
+    df = lambda t: 1.5 * t ** 2 - 3 * t
+    fig, ax = plt.subplots(figsize=(7.2, 3.4))
+    ax.plot(x, f(x), color=BLUE, lw=2.4)
+    x0 = 0.6
+    for h, col in ((1.6, ORANGE), (0.8, ORANGE), (0.3, ORANGE)):
+        sl = (f(x0 + h) - f(x0)) / h
+        xs = np.array([x0 - 0.3, x0 + h + 0.3])
+        ax.plot(xs, f(x0) + sl * (xs - x0), color=col, lw=1, alpha=0.4 + 0.2 * (1.6 - h))
+        ax.plot(x0 + h, f(x0 + h), "o", color=col, ms=4)
+    xs = np.array([x0 - 0.6, x0 + 1.2])
+    ax.plot(xs, f(x0) + df(x0) * (xs - x0), color=RED, lw=2.2)
+    ax.plot(x0, f(x0), "o", color=RED, ms=6)
+    ax.plot(2, f(2), "*", color=GREEN, ms=14)
+    ax.text(2.2, f(2) + 0.45, "f′ = 0 at the bottom", color=GREEN)
+    ax.text(0.85, 2.05, "tangent: slope f′(x)", color=RED)
+    ax.text(1.7, 1.6, "secants (orange) tilt toward\nthe tangent as h shrinks", color=ORANGE, fontsize=10)
+    ax.set_xticks([]), ax.set_yticks([])
+    ax.set_title("The derivative is the slope you see when you zoom in")
+    save(fig, "tangent-slope")
+
+
 if __name__ == "__main__":
     names = sys.argv[1:] or list(FIGURES)
     for name in names:

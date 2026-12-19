@@ -2,87 +2,147 @@
 
 **Part 1, unit 8.** Follows 18.05 readings 11 (Bayesian Updating with Discrete Priors), 12a and 12b (Probabilistic Prediction; Odds), 13a (Continuous Priors), 14a and 14b (Beta Distributions; Continuous Data), 15a and 15b (Conjugate Priors; Choosing Priors), 16 (Probability Intervals) and 20 (Comparison of Frequentist and Bayesian Inference). See [sources](../docs/sources.md).
 
-**After this unit you can:** update a prior with data using a Bayes table, use the beta–binomial conjugate pair, make posterior predictions, and say when a Bayesian answer differs from a frequentist one.
+**After this unit you can:** treat an unknown parameter as something you hold beliefs about, update those beliefs with data using a Bayes table or the beta–binomial shortcut, make predictions that account for your uncertainty, and say when this approach gives different answers from [unit 7](07-hypothesis-tests-and-confidence-intervals.md)'s.
 
-## 1. Bayes' rule for parameters
+## The question
 
-[Unit 2](02-conditional-probability-and-bayes.md) applied Bayes' rule to events. Here the hypothesis is a parameter value $\theta$:
+A new IP address has made 3 requests, and all 3 were malicious. What's the probability its **next** request is malicious?
 
-$$\underbrace{f(\theta \mid \text{data})}_{\text{posterior}} \;\propto\; \underbrace{L(\text{data} \mid \theta)}_{\text{likelihood (unit 6)}} \times \underbrace{f(\theta)}_{\text{prior}}$$
+Maximum likelihood ([unit 6](06-maximum-likelihood.md)) says $3/3 = 100\%$. That seems too confident after only three requests; one benign request would prove it wrong. And an IP address with 300 out of 300 malicious requests surely deserves a more confident answer than one with 3 out of 3. Bayesian inference handles both cases sensibly.
 
-The $\propto$ means: multiply, then **normalize** so the result sums (or integrates) to 1.
+## 1. The shift in viewpoint
 
-## 2. The Bayes table
+In [unit 2](02-conditional-probability-and-bayes.md), Bayes' rule updated the probability of an **event** (is this an attack?). Here the same rule updates beliefs about a **parameter**: an unknown number such as an IP address's true malicious rate $p$.
 
-With a few discrete hypotheses, make a table:
+Instead of a single best guess, you hold a whole **distribution** of beliefs over possible values of $p$: some values more plausible, some less. Data reshapes that distribution:
 
-| Hypothesis | Prior | Likelihood of one heads | Prior × likelihood | Posterior |
+$$\underbrace{f(\theta \mid \text{data})}_{\text{posterior: belief after}} \;\propto\; \underbrace{L(\text{data} \mid \theta)}_{\text{likelihood: unit 6}} \times \underbrace{f(\theta)}_{\text{prior: belief before}}$$
+
+The $\propto$ ("proportional to") means: multiply prior by likelihood, then rescale so everything adds to 1 (**normalize**). The bottom of Bayes' rule, $P(\text{data})$, is just that rescaling constant, so you never need to compute it separately.
+
+## 2. The Bayes table: doing it by hand
+
+With a few possible values, a table does everything.
+
+**Example.** A drawer has three coins that look identical: one fair ($p = 0.5$), one biased toward heads ($p = 0.75$), one biased toward tails ($p = 0.25$). You pick one at random and flip it: heads. Which coin is it likely to be?
+
+| Hypothesis | Prior | Likelihood of heads | Prior × likelihood | Posterior |
 |---|---|---|---|---|
-| fair coin, $p = 0.5$ | 1/3 | 0.5 | 1/6 | 1/3 |
-| biased, $p = 0.75$ | 1/3 | 0.75 | 1/4 | 1/2 |
-| biased, $p = 0.25$ | 1/3 | 0.25 | 1/12 | 1/6 |
+| fair, $p = 0.5$ | 1/3 | 0.5 | 1/6 | 1/3 |
+| heads-biased, $p = 0.75$ | 1/3 | 0.75 | 1/4 | 1/2 |
+| tails-biased, $p = 0.25$ | 1/3 | 0.25 | 1/12 | 1/6 |
 | **Total** | 1 | | 1/2 | 1 |
 
-The posterior column is the product column divided by its total (1/2). To update again with a new flip, use this posterior as the next prior.
+**Step by step:**
 
-## 3. Continuous priors and conjugacy
+1. **Prior column:** before flipping, each coin is equally likely.
+2. **Likelihood column:** how likely is heads under each hypothesis?
+3. **Multiply** across each row.
+4. **Normalize:** add up the product column (1/2) and divide each entry by it.
 
-For a probability $p$, a convenient prior is the **beta distribution**, $f(p) \propto p^{a-1}(1-p)^{b-1}$, with mean $a/(a+b)$. Beta(1, 1) is uniform.
+The heads-biased coin became the favorite, and the tails-biased coin lost ground. Nothing was ruled out; one flip is weak evidence.
 
-**Beta–binomial update:** with a Beta($a, b$) prior and $k$ successes in $n$ trials, the posterior is
+**To update again,** the posterior becomes the new prior. Flip again, get heads again, and the heads-biased coin climbs further. That's learning from data, one step at a time.
 
-$$\text{Beta}(a + k,\; b + n - k)$$
+## 3. Continuous parameters: the beta distribution
 
-The prior acts like $a - 1$ earlier successes and $b - 1$ earlier failures. When the posterior stays in the same family as the prior, the prior is called **conjugate**. The normal prior with normal data is another conjugate pair.
+For a rate $p$ that could be anything from 0 to 1, you need a prior over that whole range. The standard choice is the **beta distribution**:
+
+$$f(p) \propto p^{a-1}(1-p)^{b-1}, \qquad\text{mean } \frac{a}{a+b}$$
+
+**How to think about $a$ and $b$:** Beta($a$, $b$) is the belief you'd have after seeing about $a - 1$ successes and $b - 1$ failures, starting from no opinion. So:
+
+- **Beta(1, 1)** is flat: every value of $p$ equally plausible (no prior data).
+- **Beta(2, 2)** gently favors the middle (like having seen 1 success and 1 failure).
+- **Beta(50, 50)** is firmly centered on 0.5 (like 49 of each). It will take a lot of data to move.
+
+### The beta–binomial update
+
+Here's why the beta is so convenient. Start with Beta($a$, $b$), then see $k$ successes in $n$ trials. Multiply prior by likelihood:
+
+$$p^{a-1}(1-p)^{b-1} \times p^k(1-p)^{n-k} = p^{(a+k)-1}(1-p)^{(b+n-k)-1}$$
+
+That's another beta distribution. So the update is just **adding counts**:
+
+$$\text{Beta}(a, b) \;\xrightarrow{\;k \text{ of } n\;}\; \text{Beta}(a + k,\; b + n - k)$$
+
+When the posterior stays in the same family as the prior like this, the prior is called **conjugate**. (The normal prior with normal data is another conjugate pair.)
 
 ![Beta(2,2) prior, then Beta(9,5) after 7 of 10 successes, then Beta(72,32) after 70 of 100: the posterior narrows around 0.7](images/beta-update.svg)
 
+Watch the picture: the prior is wide and centered on 0.5. After 7 successes in 10, the belief shifts toward 0.7 but stays broad. After 70 of 100, it's tall and narrow around 0.7. **More data, more certainty**, which is exactly what maximum likelihood alone couldn't express.
+
 ## 4. Predictions and intervals
 
-- **Posterior predictive:** the probability that the next trial succeeds is the posterior mean, $(a + k)/(a + b + n)$. With a uniform prior this is Laplace's rule, $(k + 1)/(n + 2)$. It never predicts exactly 0 or 1 from finite data.
-- **Probability (credible) interval:** a range holding 95% of the posterior. Unlike a confidence interval, it does mean "a 95% probability that $\theta$ is in here", given the prior.
-- **Odds form:** posterior odds = prior odds × likelihood ratio (the **Bayes factor**). This is handy for chaining evidence.
+**Predicting the next outcome.** The probability the next trial succeeds, averaging over everything you believe about $p$, is the posterior mean:
+
+$$P(\text{next is a success}) = \frac{a + k}{a + b + n}$$
+
+With a flat prior, Beta(1, 1), this is **Laplace's rule of succession**: $(k + 1)/(n + 2)$. It never predicts exactly 0 or 1 from finite data, which is wise.
+
+**Credible intervals.** A 95% **credible interval** (or probability interval) is a range holding 95% of the posterior. Unlike [unit 7](07-hypothesis-tests-and-confidence-intervals.md)'s confidence interval, it **does** mean "95% probability the parameter is in here", given the prior.
+
+**The odds form.** Bayes' rule is neat in odds: **posterior odds = prior odds × likelihood ratio**. The likelihood ratio (or **Bayes factor**) measures how much more likely the evidence is under one hypothesis than the other. Example: prior odds of compromise 1 : 99, and a finding 20 times more likely on a compromised host, give posterior odds 20 : 99, a probability of about 17%.
 
 ## 5. Bayesian and frequentist inference
 
 | | Frequentist ([unit 7](07-hypothesis-tests-and-confidence-intervals.md)) | Bayesian |
 |---|---|---|
-| Parameter | fixed, unknown | has a probability distribution |
+| Parameter | a fixed, unknown number | something you hold a probability distribution over |
 | Needs a prior | no | yes, and it has to be justified |
 | Output | p-values, confidence intervals | posterior, credible intervals, predictions |
 | Interval meaning | 95% of such intervals catch $\theta$ | 95% probability $\theta$ is in it |
 
-With a lot of data, the posterior is dominated by the likelihood, so the two usually agree. With little data, the prior matters, for better (sensible regularization) or worse (bias).
+**When do they disagree?** With lots of data, the likelihood dominates and both give nearly the same answers. With little data, the prior matters, for better (it prevents silly overconfidence, as in the question) or worse (a bad prior biases the result). The honest practice is to say what prior was used and check whether a reasonable alternative changes the conclusion.
+
+## Try it
+
+Compute the posterior on a grid, with no formula, and compare it to the beta shortcut:
+
+```python
+import numpy as np
+p = np.linspace(0.001, 0.999, 999)
+prior = np.ones_like(p)                    # Beta(1, 1): flat
+posterior = prior * p**3 * (1 - p)**0      # 3 of 3 malicious
+posterior /= posterior.sum()
+print((p * posterior).sum())               # about 0.8 = (3+1)/(3+2)
+```
+
+## Back to the question
+
+With a flat prior, 3 malicious out of 3 gives Beta(4, 1), and the chance the next request is malicious is $4/5 = 80\%$: suspicious, but not certain. With 300 out of 300 it would be $301/302 \approx 99.7\%$. The Bayesian answer grows more confident as evidence accumulates, exactly as it should. And if you know most new IP addresses are benign, a prior like Beta(1, 9) encodes that, and the answer after 3 of 3 becomes $4/13 \approx 31\%$.
 
 ## Where it shows up
 
-- ML: naive Bayes, Bayesian optimization, priors as regularization (a normal prior on weights gives L2 regularization; MAP estimation), and Thompson sampling in bandits.
-- Security: reputation scores that start from a prior (a new IP address isn't scored 0% or 100% bad from one event), and updating the threat level as evidence arrives.
+- **ML:** naive Bayes classifiers, Bayesian optimization of hyperparameters, Thompson sampling in bandits, and regularization (a normal prior on a model's weights is exactly L2 regularization).
+- **Security:** reputation scores that start from a prior, so a new IP address isn't scored 0% or 100% bad from one event, and threat levels updated as evidence arrives.
 
 ## Must know
 
 > - Posterior ∝ likelihood × prior; normalize at the end
-> - Bayes table: multiply columns, divide by the total
-> - Beta($a,b$) + $k$ of $n$ → Beta($a+k$, $b+n-k$); mean $a/(a+b)$
-> - Predictive success probability = posterior mean; uniform prior gives $(k+1)/(n+2)$
+> - Bayes table: multiply across rows, divide by the column total
+> - Beta($a,b$) ≈ having seen $a-1$ successes and $b-1$ failures; mean $a/(a+b)$
+> - Beta($a,b$) + $k$ of $n$ → Beta($a+k$, $b+n-k$)
+> - Predictive success probability = posterior mean; flat prior gives $(k+1)/(n+2)$
+> - Posterior odds = prior odds × likelihood ratio
 > - A credible interval is a probability statement about θ; a confidence interval is a statement about the procedure
 
 ## Common traps
 
 - Forgetting to normalize.
 - Using the same data twice (once to choose the prior, then again to update).
-- A prior that gives a value probability 0: no data can ever raise it.
+- A prior that gives a possible value probability 0: no data can ever raise it.
 
 ## Self-check
 
 1. Prior Beta(1, 1). An endpoint passes 9 of 10 health checks. Give the posterior and the predicted probability that the next check passes.
-2. Prior odds of compromise are 1 : 99. A finding is 20 times more likely on a compromised host. What are the posterior odds, and the posterior probability?
+2. In the coin table, a second flip also lands heads. What is the posterior probability of the heads-biased coin now?
 3. Why does a Beta(50, 50) prior move less than a Beta(1, 1) prior after 10 trials?
 
 <details><summary>Answers</summary>
 
 1. Beta(10, 2). Predictive probability $10/12 \approx 0.83$.
-2. Posterior odds are 20 : 99, so the probability is $20/119 \approx 0.17$.
+2. New prior (1/3, 1/2, 1/6) times likelihood (0.5, 0.75, 0.25) gives (1/6, 3/8, 1/24), total 7/12. The heads-biased coin: $(3/8)/(7/12) = 9/14 \approx 0.64$.
 3. It's worth about 98 earlier trials, so 10 new ones barely shift the mean.
 
 </details>
