@@ -32,6 +32,8 @@ Each of the 16 units has a short lesson with diagrams, a Python exercise with bu
 | 2. Linear algebra | 9–14 | *Mathematics for Machine Learning*, chapters 2–4 and 10; MIT 18.06 exams |
 | 3. Gradients | 15–16 | *Mathematics for Machine Learning*, chapters 5 and 7 |
 
+**Website:** the lessons can also be read as a website, with rendered math, search and dark mode, at [zakju.github.io/ai-foundations-course](https://zakju.github.io/ai-foundations-course/) (how it is built: [build/README.md](build/README.md#website)).
+
 The unit list is in [lessons/README.md](lessons/README.md) and the sources in [docs/sources.md](docs/sources.md).
 
 **GRE note:** most of GRE Quant (arithmetic, algebra, data analysis, probability) is covered along the way. If a target program requires the GRE, a free official POWERPREP practice test ([ETS](https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html)) shows what is left.

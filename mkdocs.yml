@@ -1,0 +1,88 @@
+# Website for the course. Source pages are assembled by build/make_site.py.
+site_name: AI Foundations Course
+site_description: A self-built course in the math behind machine learning, practiced in Python.
+site_url: https://zakju.github.io/ai-foundations-course/
+repo_url: https://github.com/zakju/ai-foundations-course
+repo_name: zakju/ai-foundations-course
+edit_uri: edit/main/
+copyright: Original content and code licensed CC BY-NC-SA 4.0
+docs_dir: build/site_src
+site_dir: site
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.footer
+    - navigation.top
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+extra_css:
+  - stylesheets/extra.css
+
+nav:
+  - Home: README.md
+  - Lessons:
+      - Overview: lessons/README.md
+      - "Part 1: Probability and statistics":
+          - "1. Counting and probability": lessons/01-counting-and-probability.md
+          - "2. Conditional probability and Bayes' rule": lessons/02-conditional-probability-and-bayes.md
+          - "3. Random variables, expected value and variance": lessons/03-random-variables.md
+          - "4. Common distributions, covariance and correlation": lessons/04-distributions-and-correlation.md
+          - "5. The law of large numbers and the central limit theorem": lessons/05-law-of-large-numbers-and-clt.md
+          - "6. Maximum likelihood estimation": lessons/06-maximum-likelihood.md
+          - "7. Hypothesis tests and confidence intervals": lessons/07-hypothesis-tests-and-confidence-intervals.md
+          - "8. Bayesian inference": lessons/08-bayesian-inference.md
+      - "Part 2: Linear algebra":
+          - "9. Vectors and matrices": lessons/09-vectors-and-matrices.md
+          - "10. Solving linear systems": lessons/10-solving-linear-systems.md
+          - "11. Vector spaces, basis and rank": lessons/11-vector-spaces-basis-and-rank.md
+          - "12. Projections and least squares": lessons/12-projections-and-least-squares.md
+          - "13. Eigenvalues and eigenvectors": lessons/13-eigenvalues-and-eigenvectors.md
+          - "14. SVD and PCA": lessons/14-svd-and-pca.md
+      - "Part 3: Gradients":
+          - "15. Derivatives, gradients and the chain rule": lessons/15-derivatives-and-gradients.md
+          - "16. Gradient descent": lessons/16-gradient-descent.md
+  - Practice:
+      - Exercises: exercises/README.md
+      - Error log: error-log/README.md
+  - About:
+      - Methodology: docs/methodology.md
+      - Sources and credits: docs/sources.md
+      - AI use: docs/ai-use.md
+      - Build: build/README.md
