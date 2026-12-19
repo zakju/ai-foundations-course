@@ -1,25 +1,19 @@
-MIT License
-
 Copyright (c) 2026 zakju
 
-This license covers the code in this repository: the build/ and exercises/
-folders. The lessons, cards, diagrams and documents are covered by
-LICENSE-CONTENT.md.
+All original work in this repository (lessons, diagrams, Anki cards,
+documents and code, including build/ and exercises/) is licensed under the
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+License (CC BY-NC-SA 4.0).
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+You may share and adapt it, provided that you:
+  - give appropriate credit to this repository, link to the license and
+    indicate any changes;
+  - do not use it for commercial purposes;
+  - distribute any adaptation under the same license.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Summary: https://creativecommons.org/licenses/by-nc-sa/4.0/
+Full legal text: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+The license covers only the original work in this repository. Third-party
+sources are linked, not included, and keep their own terms; see
+docs/sources.md, section "Credits and reuse".
