@@ -1,0 +1,5 @@
+dist/
+__pycache__/
+*.pyc
+# Downloaded exams and problem sets stay local (third-party files)
+local/
