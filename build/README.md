@@ -38,7 +38,7 @@ AI Foundations
   3 Gradients
 ```
 
-Every card is tagged `unit-NN`, `part-N` and its type, and arrives **suspended**; unsuspend a unit when it is reached ([methodology](../docs/methodology.md#anki-settings)). Math uses Anki's MathJax: `\( … \)` inline, `\[ … \]` displayed.
+Every card is tagged `unit-NN`, `part-N` and its type, and arrives **suspended**; unsuspend a unit when it is reached ([Anki settings](../lessons/README.md#anki-settings)). Math uses Anki's MathJax: `\( … \)` inline, `\[ … \]` displayed.
 
 ## Card schema (`cards/NN-<unit>.yaml`, under `notes:`)
 
