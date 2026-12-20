@@ -9,7 +9,7 @@ Usage:
     python build/build_deck.py          # -> dist/ai-foundations.apkg
 
 Every note has a stable id, so re-importing an updated build updates cards and keeps
-review history. See build/README.md for the card schema.
+review history. See docs/build.md for the card schema.
 """
 import sys
 from pathlib import Path

@@ -1,5 +1,7 @@
 # Build
 
+The scripts in [build/](../build/):
+
 | Script | Does |
 |---|---|
 | `build_deck.py` | Builds `dist/ai-foundations.apkg` from `cards/` |
@@ -7,6 +9,7 @@
 | `make_figures.py` | Draws every diagram in `lessons/images/` |
 | `make_site.py` | Assembles the website source in `build/site_src/` for MkDocs (see [Website](#website)) |
 | `check.py` | Runs all checks; must pass before a commit |
+| `check_links.py` | Checks that every relative link in the markdown files resolves |
 | `units.py` | The unit list everything else follows |
 
 ```sh
@@ -17,15 +20,15 @@ python build/check.py
 
 ## Website
 
-The lessons and docs are also published as a website, built with [MkDocs](https://www.mkdocs.org/) and the [Material theme](https://squidfunk.github.io/mkdocs-material/) from `mkdocs.yml`. The repository's markdown stays the single source: `make_site.py` copies the pages into `build/site_src/`, points links to files the site doesn't include (exercises, cards) at GitHub, and turns the hidden self-check answers into collapsible boxes. `site/extra.css` and `site/mathjax.js` set the diagram background and the math rendering.
+The lessons and docs are also published as a website, built with [MkDocs](https://www.mkdocs.org/) and the [Material theme](https://squidfunk.github.io/mkdocs-material/) from `mkdocs.yml`. The repository's markdown stays the single source: `build/make_site.py` copies the pages into `build/site_src/`, points links to files the site doesn't include (exercises, cards) at GitHub, and turns the hidden self-check answers into collapsible boxes. `build/site/extra.css` and `build/site/mathjax.js` set the diagram background and the math rendering.
 
-The site's **Flashcards** page shows the same cards as the deck, for review in the browser: `flashcards.py` turns the cards in `cards/` into `assets/flashcards.json` (one flashcard per cloze, in the same subdecks and order as the Anki deck), and `site/flashcards.js` and `site/flashcards.css` run the page. These three files are shared with the other course websites and kept identical in each repository; course-specific settings stay in `make_site.py`.
+The site's **Flashcards** page shows the same cards as the deck, for review in the browser: `build/flashcards.py` turns the cards in `cards/` into `assets/flashcards.json` (one flashcard per cloze, in the same subdecks and order as the Anki deck), and `build/site/flashcards.js` and `build/site/flashcards.css` run the page. These three files are shared with the other course websites and kept identical in each repository; course-specific settings stay in `build/make_site.py`.
 
 ```sh
 python build/make_site.py && mkdocs serve    # live preview at http://127.0.0.1:8000
 ```
 
-On every push to `main`, [.github/workflows/pages.yml](../.github/workflows/pages.yml) builds the site and deploys it to GitHub Pages. It needs one setting: **Settings → Pages → Source: GitHub Actions**.
+On every push to `main`, [.github/workflows/pages.yml](../.github/workflows/pages.yml) runs `check_links.py` and `check.py`, builds the site and deploys it to GitHub Pages. It needs one setting: **Settings → Pages → Source: GitHub Actions**.
 
 ## Anki deck structure
 

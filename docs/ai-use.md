@@ -7,3 +7,5 @@ This course is partly an experiment in building a study system with AI assistanc
 - **Decisions** (the subject, the goal, the study method, the pace rules) are the repository owner's.
 - **Results** (scores, study time) are recorded only by the owner.
 - Known limitation: an AI can misstate a fact. The cited source is the tie-breaker; if a lesson or card disagrees with it, the lesson or card is wrong.
+
+If you find an error, check it against the cited source and open an issue.

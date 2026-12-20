@@ -33,8 +33,6 @@ HOME_META = "---\nhide:\n  - toc\n---\n\n"
 PAGES = [
     "lessons/*.md",
     "docs/*.md",
-    "exercises/README.md",
-    "build/README.md",
 ]
 ASSETS = ["lessons/images/*.svg"]
 

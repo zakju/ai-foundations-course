@@ -14,7 +14,7 @@ A self-built course in the math behind machine learning (probability and statist
 - **No first person** anywhere in the repository (no "I", "my", "we", "our"). Write in plain, professional third person, so the repository reads as a portfolio and can become a group project.
 - **One fact, one place:** state each fact once and link to it elsewhere; avoid repeating content across files.
 - **Cite sources** for every lesson, using [docs/sources.md](docs/sources.md).
-- Before committing, check that every relative link resolves, that `python build/check.py` passes, and that no file contradicts another.
+- Before committing, check that every relative link resolves (`python build/check_links.py`), that `python build/check.py` passes, and that no file contradicts another.
 
 ## Publishing safely
 

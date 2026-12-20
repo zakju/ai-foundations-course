@@ -4,12 +4,12 @@
 
 Sixteen lessons on the math behind machine learning: probability and statistics, linear algebra and gradients, each practiced in Python. Every lesson starts from a real question and works up to the formula, so the ideas make sense before they are memorized. Three units end in a from-scratch build in NumPy: linear regression, PCA and a logistic-regression classifier.
 
-> **A free resource for learners.** This course is free to use, made to help people learn the math that machine learning is built on. Created by zakju using AI: Claude (Anthropic) drafted the lessons, exercises, flashcards and diagrams from MIT OpenCourseWare and *Mathematics for Machine Learning*, and zakju chose the subject, the goal and the study method. [AI use](../docs/ai-use.md) gives the details.
+> **A free resource for learners.** This course is free to use, made to help people learn the math that machine learning is built on. Created by zakju using AI: Claude (Anthropic) drafted the lessons, exercises, flashcards and diagrams from MIT OpenCourseWare and *Mathematics for Machine Learning*, and zakju chose the subject, the goal and the study method. [AI use](../docs/ai-use.md) gives the details and how to report an error.
 
 ## How to study
 
 1. **Read a lesson** (30–60 minutes). Go to the named source reading only where the lesson is not enough. Each lesson ends with a *Must know* box, common traps and self-check questions with hidden answers: answer them without looking.
-2. **Practice:** fill in the unit's Python [exercise](../exercises/README.md) until its checks pass, then do the practice problems the lesson lists from the source's problem sets or chapter exercises, and mark them. Solving problems is the skill being trained, so this is the core of each unit.
+2. **Practice:** fill in the unit's Python [exercise](../docs/exercises.md) until its checks pass, then do the practice problems the lesson lists from the source's problem sets or chapter exercises, and mark them. Solving problems is the skill being trained, so this is the core of each unit.
 3. **Remember:** review the unit's cards on the [Flashcards](https://zakju.github.io/ai-foundations-course/flashcards/) page, or unsuspend them in the Anki deck (see [Anki settings](#anki-settings)).
 
 When a part's units are done, take its [final exam](../README.md#final-exams).

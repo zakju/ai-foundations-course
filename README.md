@@ -20,11 +20,7 @@ Three units end in a from-scratch build in NumPy: linear regression (unit 12), P
 
 ## How to study a unit
 
-1. **Read** the lesson ([unit list](lessons/README.md)).
-2. **Practice:** fill in the unit's [exercise](exercises/README.md) until its checks pass, then do the practice problems the lesson lists.
-3. **Remember:** unsuspend the unit's Anki cards.
-
-The full study loop, the pace and the Anki settings are on the [course home page](lessons/README.md#how-to-study).
+Read the lesson, practise with its exercise, then review its cards. The study loop, the pace and the Anki settings are on the [course home page](lessons/README.md#how-to-study).
 
 ## Goal and how it's measured
 
@@ -64,7 +60,7 @@ pip install -r requirements.txt
 python exercises/01_counting_and_probability.py
 ```
 
-Other ways to run the exercises (VS Code, Google Colab) and the Anki deck are covered in [exercises/](exercises/README.md#setup). Changing the course itself (cards, diagrams, website) is covered in [build/](build/README.md).
+Other ways to run the exercises (VS Code, Google Colab) and the Anki deck are covered in [docs/exercises.md](docs/exercises.md#setup). Changing the course itself (cards, diagrams, website) is covered in [docs/build.md](docs/build.md).
 
 ## License and credits
 

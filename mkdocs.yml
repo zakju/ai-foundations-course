@@ -78,9 +78,9 @@ nav:
           - "15. Derivatives, gradients and the chain rule": lessons/15-derivatives-and-gradients.md
           - "16. Gradient descent": lessons/16-gradient-descent.md
   - Practice:
-      - Exercises: exercises/README.md
+      - Exercises: docs/exercises.md
       - Flashcards: flashcards.md
   - About:
       - Sources and credits: docs/sources.md
       - AI use: docs/ai-use.md
-      - Build: build/README.md
+      - Build: docs/build.md
