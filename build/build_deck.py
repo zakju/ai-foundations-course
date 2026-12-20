@@ -3,7 +3,7 @@
 
 Deck layout:  AI Foundations :: <part> :: <unit>
 Every card is tagged unit-NN and part-N and starts suspended; unsuspend a unit's cards
-when the unit is reached (docs/methodology.md#anki-settings).
+when the unit is reached (lessons/README.md#anki-settings).
 
 Usage:
     python build/build_deck.py          # -> dist/ai-foundations.apkg

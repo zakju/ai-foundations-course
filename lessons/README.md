@@ -8,11 +8,22 @@ Sixteen lessons on the math behind machine learning: probability and statistics,
 
 ## How to study
 
-1. **Read a lesson.** Each ends with a *Must know* box, common traps and self-check questions with hidden answers.
-2. **Practice:** fill in the unit's Python [exercise](../exercises/README.md) until its checks pass.
-3. **Remember:** review the unit's cards on the [Flashcards](https://zakju.github.io/ai-foundations-course/flashcards/) page or in the Anki deck.
+1. **Read a lesson** (30–60 minutes). Go to the named source reading only where the lesson is not enough. Each lesson ends with a *Must know* box, common traps and self-check questions with hidden answers: answer them without looking.
+2. **Practice:** fill in the unit's Python [exercise](../exercises/README.md) until its checks pass, then do the practice problems the lesson lists from the source's problem sets or chapter exercises, and mark them. Solving problems is the skill being trained, so this is the core of each unit.
+3. **Remember:** review the unit's cards on the [Flashcards](https://zakju.github.io/ai-foundations-course/flashcards/) page, or unsuspend them in the Anki deck (see [Anki settings](#anki-settings)).
 
-The study loop, final exams and Anki settings are in the [methodology](../docs/methodology.md).
+When a part's units are done, take its [final exam](../README.md#final-exams).
+
+**Pace** changes with available time and priority, so the course has no calendar. In active weeks, work through units (roughly 2–4 hours each). In busy weeks, do Anki reviews only (about 5–15 minutes a day), so nothing learned is lost while school comes first.
+
+### Anki settings
+
+The deck is split into the three parts, and each part into its units. A unit's cards start **suspended** and are unsuspended when the unit is reached, so new cards always follow the lessons. The deck holds only what has to be recalled on demand (formulas, definitions and "when to use what" facts), never worked problems.
+
+- New cards/day: 20 (a unit has 6–10 cards, so they all arrive the day the unit is unsuspended)
+- Maximum reviews/day: 9999 (never let reviews pile up)
+- FSRS on, desired retention **0.90**. The goal is to keep the material for a master's program, not to pass one exam.
+- To unsuspend a unit: in the browser, search `tag:unit-03` (for unit 3), select all, *Toggle Suspend*.
 
 ## Part 1: Probability and statistics
 
@@ -131,7 +142,8 @@ The study loop, final exams and Anki settings are in the [methodology](../docs/m
 ## About these lessons
 
 - Every lesson names the source readings it follows ([sources and credits](../docs/sources.md)). Anything else is marked as a standard result or an illustration. If a lesson disagrees with its source, the source wins and the lesson gets fixed.
-- Lesson, card file and exercise share the unit number. The [methodology](../docs/methodology.md#lesson-format) describes the lesson format.
+- Lesson, card file and exercise share the unit number.
+- Each lesson opens with a concrete question, builds the idea from intuition and a picture before the formula, explains why each step works, works examples by hand, and returns to answer the question. On 2026-12-19 the owner asked for this fuller format; it replaced short refresher lessons.
 - Math is written in LaTeX between dollar signs. It renders best on the [course website](https://zakju.github.io/ai-foundations-course/). <!-- repo-only -->
 - Diagrams in [images/](images/) are drawn by [build/make_figures.py](../build/make_figures.py), so they can be changed by editing code. The unit list lives in [build/units.py](../build/units.py); `build/check.py` checks that this page links every unit. <!-- repo-only -->
 

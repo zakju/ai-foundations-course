@@ -39,7 +39,7 @@ PAGES = [
 ASSETS = ["lessons/images/*.svg"]
 
 # Shown on the Flashcards page under the shared introduction.
-FLASHCARD_NOTE = "In Anki, a unit's cards stay suspended until the unit is reached ([methodology](docs/methodology.md#anki-settings)); pick the same units here."
+FLASHCARD_NOTE = "In Anki, a unit's cards stay suspended until the unit is reached ([Anki settings](index.md#anki-settings)); pick the same units here."
 
 LINK = re.compile(r"(\]\()([^)\s]+)(\))")
 DETAILS = re.compile(
