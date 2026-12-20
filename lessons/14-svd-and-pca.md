@@ -61,12 +61,12 @@ The cloud above is tilted: neither original feature lines up with its long axis.
 ### The steps
 
 1. **Center:** subtract each column's mean, so the cloud sits at the origin. If features are in different units (bytes versus counts), also **standardize**: divide each column by its standard deviation, so no feature dominates just because of its units.
-2. **Decompose:** take the SVD of the centered data, $X_c = U\Sigma V^\top$.
+2. **Decompose:** take the SVD of the preprocessed data, $X_c = U\Sigma V^\top$, where $X_c$ denotes the centered data (or the centered-and-scaled data when standardization is used).
 3. **Read the components:** the rows of $V^\top$ are the **principal components**: perpendicular unit directions in feature space, ordered by how much the data spreads along them.
 4. **Measure the spread:** the variance along component $i$ is $\sigma_i^2/(n-1)$. Divide by the total to get each component's **explained-variance ratio**.
 5. **Choose $k$:** keep enough components to explain most of the variance, often 90–99%.
 6. **Project:** $Z = X_cV_k$ gives each sample's $k$ coordinates along the top components: the compressed data.
-7. **Reconstruct:** $\hat{X} = ZV_k^\top + \text{mean}$ maps back to the original features. By Eckart–Young, it's the best rank-$k$ version of the data.
+7. **Reconstruct:** $\hat{X}_c = ZV_k^\top$ reconstructs the preprocessed features. If the data was only centered, recover original units with $\hat{X} = \hat{X}_c + \boldsymbol{\mu}$. If it was standardized using feature standard deviations $\mathbf{s}$, first undo scaling, then centering: $\hat{X} = \hat{X}_c\operatorname{diag}(\mathbf{s}) + \boldsymbol{\mu}$. The mean and scale must be those fitted on the training data. By Eckart–Young, $\hat{X}_c$ is the best rank-$k$ approximation in the preprocessed feature space.
 
 **Same thing, another way:** the principal components are the eigenvectors of the covariance matrix $C = X_c^\top X_c/(n-1)$, and its eigenvalues are the variances. The SVD route gives the same answer more accurately, because it never forms $X^\top X$, which squares rounding errors.
 
@@ -78,7 +78,7 @@ Suppose PCA on 50 features gives component variances 40, 30, 15, 10, 5, and then
 
 Here's the security payoff. Fit PCA on **normal** traffic and keep the top $k$ components. They describe the patterns normal traffic follows (bytes rise with packets, and so on).
 
-For a new flow, project it onto those components and reconstruct it. A normal flow follows the usual patterns, so it reconstructs well. An unusual flow, say bytes without matching packets, breaks the patterns, so part of it lies **outside** the space the components describe, and that part is lost in reconstruction. The **reconstruction error** $\|\mathbf{x} - \hat{\mathbf{x}}\|$ is an anomaly score.
+For a new flow, apply the same centering and scaling learned from normal training traffic, project it onto those components and reconstruct it. A normal flow follows the usual patterns, so it reconstructs well. An unusual flow, say bytes without matching packets, breaks the patterns, so part of it lies **outside** the space the components describe, and that part is lost in reconstruction. The **reconstruction error** $\|\mathbf{x} - \hat{\mathbf{x}}\|$ is an anomaly score when the original and reconstructed vectors are expressed in the same coordinate system; an error measured in standardized coordinates is a different score.
 
 ## Try it
 
@@ -95,7 +95,7 @@ print(Vt[0])                  # close to ±(1, 2, -1) / √6
 
 ## Back to the question
 
-Center and standardize the 40 features, take the SVD, and look at the explained-variance ratios: the few components that cover most of the variance are the real directions of variation. To flag unusual flows, fit those components on normal traffic and score each new flow by how badly it reconstructs. The exercise builds the whole pipeline.
+Center and standardize the 40 features, take the SVD, and look at the explained-variance ratios: the few components that cover most of the variance are the real directions of variation. To flag unusual flows, fit those components on normal traffic and score each new flow by how badly it reconstructs, using the same preprocessing for training and new flows. The exercise builds the whole pipeline.
 
 ## Where it shows up
 
@@ -108,12 +108,14 @@ Center and standardize the 40 features, take the SVD, and look at the explained-
 > - $\sigma_i^2$ = eigenvalues of $A^\top A$; rank = number of nonzero $\sigma_i$
 > - Best rank-$k$: keep the $k$ largest pieces; error $= \sqrt{\sum_{i>k}\sigma_i^2}$ (Eckart–Young)
 > - PCA: center (and scale), SVD, components = rows of $V^\top$, variance $\sigma_i^2/(n-1)$
+> - Reconstruct in preprocessed coordinates, then undo scaling (if used) and centering
 > - Choose $k$ by explained-variance ratio; reconstruction error flags anomalies
 
 ## Common traps
 
 - Forgetting to center, so the first component points at the mean instead of along the spread.
 - Running PCA on unscaled features, where the feature with the biggest units wins.
+- Comparing standardized inputs to reconstructed values in original units.
 - Reading components as causes. They are directions of variance, and their sign is arbitrary.
 
 ## Self-check
