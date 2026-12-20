@@ -53,7 +53,7 @@ It's a minimal complete set of directions. A subspace has many possible bases, b
 
 The **rank** of a matrix is the number of independent columns, which is always the same as the number of independent rows. It's the dimension of everything the matrix can output.
 
-**How to compute it:** run elimination ([unit 10](10-solving-linear-systems.md)) and **count the pivots.** Each dependent column produces a row of zeros instead of a new pivot.
+**How to compute it:** run elimination ([unit 10](10-solving-linear-systems.md)) and **count the pivots.** A dependent column does not introduce an additional pivot column. The number of pivot columns equals the matrix's rank.
 
 For an $m \times n$ matrix $A$, three subspaces matter:
 
