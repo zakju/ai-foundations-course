@@ -51,11 +51,9 @@ markdown_extensions:
 extra_javascript:
   - javascripts/mathjax.js
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
-  - javascripts/flashcards.js
 
 extra_css:
   - stylesheets/extra.css
-  - stylesheets/flashcards.css
 
 nav:
   - Home: index.md
