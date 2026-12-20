@@ -5,7 +5,7 @@
 
 - cards: schema, unique ids, balanced cloze braces, one file per existing unit
 - exercises: every solution passes its own checks; blank files are up to date
-- lessons: the unit table in lessons/README.md matches build/units.py
+- lessons: lessons/README.md links every unit in build/units.py
 - links: every relative link and image in every .md file resolves (anchors included)
 - writing: no first person in prose
 """

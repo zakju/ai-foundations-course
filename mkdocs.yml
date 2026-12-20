@@ -58,7 +58,7 @@ extra_css:
   - stylesheets/flashcards.css
 
 nav:
-  - Overview: index.md
+  - Home: index.md
   - Lessons:
       - "Part 1: Probability and statistics":
           - "1. Counting and probability": lessons/01-counting-and-probability.md
