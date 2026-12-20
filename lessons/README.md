@@ -4,7 +4,7 @@
 
 Sixteen lessons on the math behind machine learning: probability and statistics, linear algebra and gradients, each practiced in Python. Every lesson starts from a real question and works up to the formula, so the ideas make sense before they are memorized. Three units end in a from-scratch build in NumPy: linear regression, PCA and a logistic-regression classifier.
 
-> **A free resource for learners.** This course is free to use, made to help people learn the math that machine learning is built on. Its author created it with AI: Claude (Anthropic) drafted the lessons, exercises, flashcards and diagrams from MIT OpenCourseWare and *Mathematics for Machine Learning*, and the author chose the subject, the goal and the study method. [AI use](../docs/ai-use.md) gives the details.
+> **A free resource for learners.** This course is free to use, made to help people learn the math that machine learning is built on. Created by zakju using AI: Claude (Anthropic) drafted the lessons, exercises, flashcards and diagrams from MIT OpenCourseWare and *Mathematics for Machine Learning*, and zakju chose the subject, the goal and the study method. [AI use](../docs/ai-use.md) gives the details.
 
 ## How to study
 
