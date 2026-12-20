@@ -77,7 +77,7 @@ where $V$ has the eigenvectors as columns and $\Lambda$ (capital lambda) has the
 
 $$A^k = V\Lambda^kV^{-1}$$
 
-The inner $V^{-1}V$ pairs cancel, and $\Lambda^k$ just raises each eigenvalue to the $k$th power. So **repeated multiplication is dominated by the largest eigenvalue**: its direction grows (or survives) fastest and eventually swamps the rest.
+The inner $V^{-1}V$ pairs cancel, and $\Lambda^k$ just raises each eigenvalue to the $k$th power. So **repeated multiplication is dominated by the eigenvalue of largest magnitude**, provided that direction is present in the starting vector and its magnitude is strictly greater than the others.
 
 ### Symmetric matrices: the best case
 
@@ -91,15 +91,15 @@ If all eigenvalues are positive, the matrix is **positive definite**: $\mathbf{x
 
 ## 4. Power iteration and Markov chains
 
-**Power iteration** finds the dominant eigenvector by brute force: start with any vector and keep multiplying by $A$, rescaling each time so numbers don't explode:
+**Power iteration** finds a dominant eigenvector by repeatedly multiplying by $A$, rescaling each time so numbers don't explode:
 
 $$\mathbf{x} \leftarrow \frac{A\mathbf{x}}{\|A\mathbf{x}\|}$$
 
-Every step amplifies the dominant direction more than the others, so $\mathbf{x}$ swings toward it. How fast depends on the ratio of the top two eigenvalues: if they're close, it takes many steps.
+**When it converges:** the usual guarantee requires one eigenvalue whose magnitude is strictly larger than all others, and a starting vector with a nonzero component along its eigenvector. For a positive dominant eigenvalue, the normalized vector approaches that direction; for a negative one, its sign may alternate. Without these conditions, the iteration can fail to select a unique direction. The rate depends on the magnitude ratio of the two largest eigenvalues: if they're close, it takes many steps.
 
-A **Markov chain** is a system that hops between states with fixed probabilities. Put them in a **transition matrix** $P$, where row $i$ lists the chances of moving from state $i$ to each state. If $\boldsymbol{\pi}$ is today's probability of being in each state (a row vector), tomorrow's is $\boldsymbol{\pi}P$. Running the chain is power iteration.
+A **Markov chain** is a system that hops between states with fixed probabilities. Put them in a **transition matrix** $P$, where row $i$ lists the chances of moving from state $i$ to each state. If $\boldsymbol{\pi}$ is today's probability of being in each state (a row vector), tomorrow's is $\boldsymbol{\pi}P$. Repeating this multiplication resembles power iteration, but probability vectors are already normalized.
 
-Where it settles is the **stationary distribution**: a $\boldsymbol{\pi}$ that doesn't change, $\boldsymbol{\pi}P = \boldsymbol{\pi}$. So $\boldsymbol{\pi}$ is a **left** eigenvector of $P$ with eigenvalue 1 (equivalently, an eigenvector of $P^\top$). The ordinary eigenvector of $P$ for eigenvalue 1 is just $(1, 1, \dots, 1)$, because every row adds to 1. Google's original PageRank is this idea: a random surfer clicking links settles into visiting each page at a steady rate, and that rate is the page's rank.
+Where it settles is the **stationary distribution**: a $\boldsymbol{\pi}$ that doesn't change, $\boldsymbol{\pi}P = \boldsymbol{\pi}$. So $\boldsymbol{\pi}$ is a **left** eigenvector of $P$ with eigenvalue 1 (equivalently, an eigenvector of $P^\top$). The ordinary eigenvector of $P$ for eigenvalue 1 is just $(1, 1, \dots, 1)$, because every row adds to 1. A stationary distribution need not be the limit from every starting state; convergence requires further conditions on the chain. Google's original PageRank is this idea: a random surfer clicking links settles into visiting each page at a steady rate, and that rate is the page's rank.
 
 ## Try it
 
@@ -127,14 +127,15 @@ Stationary means the flow out of "normal" equals the flow back in: $0.1\,\pi_N =
 > - $A\mathbf{v} = \lambda\mathbf{v}$: directions that are only stretched; solve $\det(A - \lambda I) = 0$
 > - 2 × 2: $\lambda^2 - (\operatorname{tr}A)\lambda + \det A = 0$
 > - Sum of λ = trace; product of λ = det; triangular → the diagonal
-> - $A = V\Lambda V^{-1}$, $A^k = V\Lambda^kV^{-1}$: repeated multiplication is dominated by the largest $|\lambda|$
+> - $A = V\Lambda V^{-1}$, $A^k = V\Lambda^kV^{-1}$: a unique largest $|\lambda|$ dominates if the start contains its direction
 > - Symmetric → real λ, orthonormal eigenvectors, $A = Q\Lambda Q^\top$
-> - Power iteration finds the dominant eigenvector; a Markov chain's stationary distribution has λ = 1
+> - Power iteration needs a unique dominant magnitude and a suitable start; a Markov chain's stationary distribution has λ = 1
 
 ## Common traps
 
 - Allowing $\mathbf{v} = \mathbf{0}$. Eigenvectors are nonzero by definition.
-- Expecting real eigenvalues from any matrix. That's guaranteed only for symmetric ones.
+- Expecting real eigenvalues from any matrix. That's guaranteed for symmetric ones.
+- Assuming power iteration converges from every starting vector.
 - Being thrown by sign or scale differences between software and hand answers.
 
 ## Self-check
@@ -147,7 +148,7 @@ Stationary means the flow out of "normal" equals the flow back in: $0.1\,\pi_N =
 
 1. Trace 7, determinant 6: $\lambda^2 - 7\lambda + 6 = 0$, so $\lambda = 6$ and $1$. For 6: $A - 6I = \begin{bmatrix}-1 & 2\\2 & -4\end{bmatrix}$, so $\mathbf{v} = (2, 1)$.
 2. $\det = 0$. It is not invertible.
-3. It shrinks to zero, more and more along the eigenvector for 0.9, because $0.5^k$ dies faster than $0.9^k$.
+3. It shrinks to zero. If the starting vector has a component along the 0.9 eigenvector, that component decays more slowly than the one along the 0.5 eigenvector, so the direction approaches the 0.9 eigenvector.
 
 </details>
 

@@ -68,9 +68,9 @@ $$\text{Beta}(a, b) \;\xrightarrow{\;k \text{ of } n\;}\; \text{Beta}(a + k,\; b
 
 When the posterior stays in the same family as the prior like this, the prior is called **conjugate**. (The normal prior with normal data is another conjugate pair.)
 
-![Beta(2,2) prior, then Beta(9,5) after 7 of 10 successes, then Beta(72,32) after 70 of 100: the posterior narrows around 0.7](images/beta-update.svg)
+![Beta(2,2) prior compared with separate posteriors from 7 of 10 and 70 of 100 successes, each updated directly from that same prior](images/beta-update.svg)
 
-Watch the picture: the prior is wide and centered on 0.5. After 7 successes in 10, the belief shifts toward 0.7 but stays broad. After 70 of 100, it's tall and narrow around 0.7. **More data, more certainty**, which is exactly what maximum likelihood alone couldn't express.
+The picture compares **two separate updates from the same Beta(2,2) prior**, not consecutive batches: 7 successes in 10 trials give Beta(9,5), while 70 in 100 give Beta(72,32). The larger sample produces a narrower posterior around 0.7. If instead the 70 of 100 were *additional* observations after the first 10, the sequential posterior would be Beta(79,35). **More data, more certainty**, which is exactly what maximum likelihood alone couldn't express.
 
 ## 4. Predictions and intervals
 
@@ -131,6 +131,7 @@ With a flat prior, 3 malicious out of 3 gives Beta(4, 1), and the chance the nex
 
 - Forgetting to normalize.
 - Using the same data twice (once to choose the prior, then again to update).
+- Treating separate updates from a common prior as sequential updates.
 - A prior that gives a possible value probability 0: no data can ever raise it.
 
 ## Self-check
