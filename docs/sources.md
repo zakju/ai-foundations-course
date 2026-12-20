@@ -17,10 +17,10 @@ The lessons, exercises, cards and diagrams are original work. They teach the sam
 
 | Source | Terms | How this repository uses it |
 |---|---|---|
-| MIT OpenCourseWare 18.05 and 18.06 | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | Linked and cited only. Problem sets and exams are downloaded by the learner, not copied here. Any MIT material ever copied into the repository must credit MIT OpenCourseWare and the course, stay non-commercial, carry the same license, and sit in its own clearly marked folder, apart from the original work. |
+| MIT OpenCourseWare 18.05 and 18.06 | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) | Linked and cited only. Problem sets and exams are downloaded by the learner, not copied here. Its non-commercial license is not compatible with this repository's CC BY-SA 4.0, so MIT material is never copied in. |
 | *Mathematics for Machine Learning* | Copyright the authors, published by Cambridge University Press; the PDF is free to read from the book site | Linked and cited only. No PDF, passages, exercises or figures are included. |
 | ETS GRE test structure page | Copyright ETS | Linked only. |
 
 Software the course and its build use (installed separately, not included in the repository): [NumPy](https://numpy.org/) (BSD), [Matplotlib](https://matplotlib.org/) (Matplotlib license), [Jupyter](https://jupyter.org/) (BSD), [genanki](https://github.com/kerrickstaley/genanki) (MIT) and [PyYAML](https://pyyaml.org/) (MIT).
 
-This repository's own work is licensed CC BY-NC-ND 4.0, content and code alike ([LICENSE](../LICENSE)). The owner chose these terms on 2026-12-19, replacing CC BY-NC-SA 4.0 (itself chosen the same day over a draft that put content under CC BY 4.0 and code under MIT). MIT material copied in under the rule above would keep its own CC BY-NC-SA 4.0 license, which is why it must sit in its own folder, apart from the original work.
+This repository's own work is licensed CC BY-SA 4.0 for content and MIT for code ([LICENSE](../LICENSE)). The owner chose these terms on 2026-12-20 so the course is free and open and can reuse other open material; they replaced CC BY-NC-ND 4.0 (chosen 2026-12-19, which had replaced CC BY-NC-SA 4.0). Material under CC0, CC BY or CC BY-SA can be copied in with credit; non-commercial or no-derivatives material, such as MIT OpenCourseWare, is linked only.
