@@ -64,4 +64,4 @@ Other ways to run the exercises (VS Code, Google Colab) and the Anki deck are co
 
 ## License and credits
 
-Free and open: content [CC BY-SA 4.0](LICENSE), code [MIT](LICENSE). The course builds on MIT OpenCourseWare 18.05 and 18.06 and on *Mathematics for Machine Learning* by Deisenroth, Faisal and Ong, which are linked, not copied ([credits](docs/sources.md#credits-and-reuse)). Built with AI assistance ([details](docs/ai-use.md)).
+Free and open: content [CC BY-SA 4.0](LICENSE-CONTENT), code [MIT](LICENSE). Code means the source code in `build/`, `exercises/` and `.github/`; everything else original (lessons, cards, diagrams, documents) is content. The course builds on MIT OpenCourseWare 18.05 and 18.06 and on *Mathematics for Machine Learning* by Deisenroth, Faisal and Ong, which are linked, not copied ([credits](docs/sources.md#credits-and-reuse)). Built with AI assistance ([details](docs/ai-use.md)).

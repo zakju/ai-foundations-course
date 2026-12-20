@@ -147,4 +147,4 @@ The deck is split into the three parts, and each part into its units. A unit's c
 - Math is written in LaTeX between dollar signs. It renders best on the [course website](https://zakju.github.io/ai-foundations-course/). <!-- repo-only -->
 - Diagrams in [images/](images/) are drawn by [build/make_figures.py](../build/make_figures.py), so they can be changed by editing code. The unit list lives in [build/units.py](../build/units.py); `build/check.py` checks that this page links every unit. <!-- repo-only -->
 
-[License: CC BY-SA 4.0 for content, MIT for code](../LICENSE).
+License: [CC BY-SA 4.0](../LICENSE-CONTENT) for content, [MIT](../LICENSE) for code.

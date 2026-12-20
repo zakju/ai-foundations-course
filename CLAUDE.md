@@ -23,7 +23,7 @@ The repository is public, so nothing goes in that could be used against the owne
 - No account names, addresses, school records, grades or other personal information
   - Exception (owner's decision, 2026-12-20): the "free resource" note on the website's home page (`lessons/README.md`) credits the owner by the GitHub handle `zakju`. This applies to that note only; it replaced the anonymous "its author".
 - Third-party material (MIT OpenCourseWare, the *Mathematics for Machine Learning* book) is linked, not copied: write lessons, examples and problems in original words. Exam and problem-set files stay on the owner's machine. The terms are in [docs/sources.md](docs/sources.md#credits-and-reuse).
-- Original content is licensed CC BY-SA 4.0 and code MIT; see [LICENSE](LICENSE). (Owner's decision, 2026-12-20, so the courses are free and open and can reuse other open material; it replaced CC BY-NC-ND 4.0.)
+- Original content is licensed CC BY-SA 4.0 and code MIT; see [LICENSE-CONTENT](LICENSE-CONTENT) and [LICENSE](LICENSE). (Owner's decision, 2026-12-20, so the courses are free and open and can reuse other open material; it replaced CC BY-NC-ND 4.0.)
 - Third-party material copied in must allow it: public domain, CC0, CC BY or CC BY-SA for content; MIT, BSD, Apache or similar for code, with the author and source credited. Non-commercial (NC) or no-derivatives (ND) material is linked, never copied.
 
 ## Repository-specific rules
