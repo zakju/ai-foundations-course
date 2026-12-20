@@ -173,6 +173,6 @@ The standard deviation is bigger than the mean. Most years cost nothing (the cha
 
 - **Exercise:** [03_random_variables.py](../exercises/03_random_variables.py)
 - **Problems:** the 18.05 problem sets that go with readings 4–6
-- **Cards:** [cards/03-random-variables.yaml](../cards/03-random-variables.yaml)
+- **Cards:** [anki/cards/03-random-variables.yaml](../anki/cards/03-random-variables.yaml)
 
 **Sources:** 18.05 readings 4a, 4b, 5a, 5b, 5d and 6a. The breach-cost numbers are an illustration.

@@ -185,6 +185,6 @@ Model failed logins per minute as Poisson with $\lambda = 3$. The chance of 10 o
 
 - **Exercise:** [04_distributions_and_correlation.py](../exercises/04_distributions_and_correlation.py)
 - **Problems:** the 18.05 problem sets that go with readings 5c, 7a and 7b
-- **Cards:** [cards/04-distributions-and-correlation.yaml](../cards/04-distributions-and-correlation.yaml)
+- **Cards:** [anki/cards/04-distributions-and-correlation.yaml](../anki/cards/04-distributions-and-correlation.yaml)
 
 **Sources:** 18.05 readings 4a, 4b, 5c, 7a and 7b. The Poisson distribution, its binomial limit and the Poisson–exponential link are standard results.

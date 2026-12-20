@@ -172,6 +172,6 @@ To ask whether a new flow looks like a port scan, compare their feature vectors 
 
 - **Exercise:** [09_vectors_and_matrices.py](../exercises/09_vectors_and_matrices.py)
 - **Problems:** MML ch. 2 and ch. 3 end-of-chapter exercises on matrices, norms and inner products
-- **Cards:** [cards/09-vectors-and-matrices.yaml](../cards/09-vectors-and-matrices.yaml)
+- **Cards:** [anki/cards/09-vectors-and-matrices.yaml](../anki/cards/09-vectors-and-matrices.yaml)
 
 **Sources:** MML ch. 2 and 3. The transformation view is standard (also in 18.06).

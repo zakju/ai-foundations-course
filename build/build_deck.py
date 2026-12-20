@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the AI Foundations Anki deck from cards/NN-*.yaml.
+"""Build the AI Foundations Anki deck from anki/cards/NN-*.yaml.
 
 Deck layout:  AI Foundations :: <part> :: <unit>
 Every card is tagged unit-NN and part-N and starts suspended; unsuspend a unit's cards
@@ -83,7 +83,7 @@ class SuspendedNote(genanki.Note):
 def load_cards():
     """Yield (unit_number, note_dict) for every card file, in unit order."""
     for number, unit in UNITS.items():
-        path = ROOT / "cards" / f"{unit.slug}.yaml"
+        path = ROOT / "anki" / "cards" / f"{unit.slug}.yaml"
         if not path.exists():
             continue
         data = yaml.safe_load(path.read_text()) or {}

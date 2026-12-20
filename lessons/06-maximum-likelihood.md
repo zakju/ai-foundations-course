@@ -156,6 +156,6 @@ print(p[np.argmax(loglik)])   # 0.7
 
 - **Exercise:** [06_maximum_likelihood.py](../exercises/06_maximum_likelihood.py)
 - **Problems:** the 18.05 problem set that goes with readings 10a and 10b
-- **Cards:** [cards/06-maximum-likelihood.yaml](../cards/06-maximum-likelihood.yaml)
+- **Cards:** [anki/cards/06-maximum-likelihood.yaml](../anki/cards/06-maximum-likelihood.yaml)
 
 **Sources:** 18.05 readings 10a and 10b. The loss-function link is in MML ch. 8 (When Models Meet Data) and ch. 9 (Linear Regression).

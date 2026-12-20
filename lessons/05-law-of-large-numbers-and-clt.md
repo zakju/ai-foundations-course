@@ -132,6 +132,6 @@ An average this high would happen only about 2% of the time if nothing had chang
 
 - **Exercise:** [05_law_of_large_numbers_and_clt.py](../exercises/05_law_of_large_numbers_and_clt.py)
 - **Problems:** the 18.05 problem set that goes with reading 6b
-- **Cards:** [cards/05-law-of-large-numbers-and-clt.yaml](../cards/05-law-of-large-numbers-and-clt.yaml)
+- **Cards:** [anki/cards/05-law-of-large-numbers-and-clt.yaml](../anki/cards/05-law-of-large-numbers-and-clt.yaml)
 
 **Sources:** 18.05 reading 6b. The rule of thumb of 30 is a common convention, not a theorem.

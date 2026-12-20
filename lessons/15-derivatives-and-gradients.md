@@ -189,6 +189,6 @@ By the chain rule, $\partial L/\partial w = (\hat{y} - y)\,x = (0.5 - 1) \times 
 
 - **Exercise:** [15_derivatives_and_gradients.py](../exercises/15_derivatives_and_gradients.py)
 - **Problems:** MML ch. 5 end-of-chapter exercises
-- **Cards:** [cards/15-derivatives-and-gradients.yaml](../cards/15-derivatives-and-gradients.yaml)
+- **Cards:** [anki/cards/15-derivatives-and-gradients.yaml](../anki/cards/15-derivatives-and-gradients.yaml)
 
 **Sources:** MML ch. 5. The gear analogy and the phishing example are original illustrations.

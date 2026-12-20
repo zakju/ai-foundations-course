@@ -209,6 +209,6 @@ This is the **birthday bound**, and it's why a $b$-bit hash or ID gives only abo
 
 - **Exercise:** [01_counting_and_probability.py](../exercises/01_counting_and_probability.py)
 - **Problems:** the 18.05 problem set that goes with readings 1b and 2
-- **Cards:** [cards/01-counting-and-probability.yaml](../cards/01-counting-and-probability.yaml)
+- **Cards:** [anki/cards/01-counting-and-probability.yaml](../anki/cards/01-counting-and-probability.yaml)
 
 **Sources:** 18.05 readings 1b and 2. The keyspace and birthday-bound applications are standard results, worked here.

@@ -130,6 +130,6 @@ The best line is the one whose predictions are **closest** to the actual values,
 
 - **Exercise (build 1):** [12_projections_and_least_squares.py](../exercises/12_projections_and_least_squares.py)
 - **Problems:** MML ch. 3 exercises on projections, and the 18.05 problems for reading 25 (MML ch. 9 has no exercises)
-- **Cards:** [cards/12-projections-and-least-squares.yaml](../cards/12-projections-and-least-squares.yaml)
+- **Cards:** [anki/cards/12-projections-and-least-squares.yaml](../anki/cards/12-projections-and-least-squares.yaml)
 
 **Sources:** MML ch. 3 and 9; 18.05 reading 25.

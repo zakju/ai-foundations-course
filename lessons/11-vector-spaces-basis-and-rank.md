@@ -129,6 +129,6 @@ print(np.linalg.det(X.T @ X))             # (nearly) 0: singular
 
 - **Exercise:** [11_vector_spaces_basis_and_rank.py](../exercises/11_vector_spaces_basis_and_rank.py)
 - **Problems:** MML ch. 2 end-of-chapter exercises on independence, basis and rank
-- **Cards:** [cards/11-vector-spaces-basis-and-rank.yaml](../cards/11-vector-spaces-basis-and-rank.yaml)
+- **Cards:** [anki/cards/11-vector-spaces-basis-and-rank.yaml](../anki/cards/11-vector-spaces-basis-and-rank.yaml)
 
 **Sources:** MML ch. 2. The four-subspaces view is standard (also in 18.06).

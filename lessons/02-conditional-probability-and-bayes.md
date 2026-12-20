@@ -180,6 +180,6 @@ The detector's 99% describes $P(\text{alert} \mid \text{attack})$. The question 
 
 - **Exercise:** [02_conditional_probability_and_bayes.py](../exercises/02_conditional_probability_and_bayes.py)
 - **Problems:** the 18.05 problem set that goes with reading 3
-- **Cards:** [cards/02-conditional-probability-and-bayes.yaml](../cards/02-conditional-probability-and-bayes.yaml)
+- **Cards:** [anki/cards/02-conditional-probability-and-bayes.yaml](../anki/cards/02-conditional-probability-and-bayes.yaml)
 
 **Sources:** 18.05 reading 3. The detector numbers are an illustration, not measured rates.

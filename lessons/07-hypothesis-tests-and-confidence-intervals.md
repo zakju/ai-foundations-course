@@ -166,6 +166,6 @@ The new model is better: $z = 2.3$, two-sided $p \approx 0.021 < 0.05$. And its 
 
 - **Exercise:** [07_hypothesis_tests_and_confidence_intervals.py](../exercises/07_hypothesis_tests_and_confidence_intervals.py)
 - **Problems:** the 18.05 problem sets that go with readings 17–19 and 22–24
-- **Cards:** [cards/07-hypothesis-tests-and-confidence-intervals.yaml](../cards/07-hypothesis-tests-and-confidence-intervals.yaml)
+- **Cards:** [anki/cards/07-hypothesis-tests-and-confidence-intervals.yaml](../anki/cards/07-hypothesis-tests-and-confidence-intervals.yaml)
 
 **Sources:** 18.05 readings 17a, 17b, 18, 19, 22, 23a and 24. The benchmark numbers are an illustration.

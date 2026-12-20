@@ -27,6 +27,7 @@ The repository is public, so nothing goes in that could be used against the owne
 
 ## Repository-specific rules
 
+- **Anki folder:** The card files live in `anki/cards/`; the build scripts read them from there, and no deck sources sit in the repository root. This is the standard layout for every course repository, including new ones (owner's decision, 2026-12-20; it replaced card folders in the root).
 - **Sources:** MIT 18.05 (probability and statistics), MIT 18.06 (linear algebra exams) and *Mathematics for Machine Learning* are the primary sources; each lesson names the readings it follows.
 - **Exercises:** solutions in `exercises/solutions/` are the single source; `build/make_exercises.py` generates the blank exercise files from them. Edit the solution, then regenerate.
 - **Figures:** `build/make_figures.py` draws every diagram in `lessons/images/`. Edit the script, not the SVG.

@@ -134,6 +134,6 @@ Center and standardize the 40 features, take the SVD, and look at the explained-
 
 - **Exercise (build 2):** [14_svd_and_pca.py](../exercises/14_svd_and_pca.py)
 - **Problems:** MML ch. 4 exercises on the SVD and matrix approximation (MML ch. 10 has no exercises; the PCA practice is the build)
-- **Cards:** [cards/14-svd-and-pca.yaml](../cards/14-svd-and-pca.yaml)
+- **Cards:** [anki/cards/14-svd-and-pca.yaml](../anki/cards/14-svd-and-pca.yaml)
 
 **Sources:** MML ch. 4 and 10. Reconstruction-error anomaly detection is a standard application.

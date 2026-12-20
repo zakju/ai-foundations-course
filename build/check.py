@@ -31,7 +31,7 @@ def fail(msg):
 def check_cards():
     slugs = {u.slug for u in UNITS.values()}
     ids = set()
-    for path in sorted((ROOT / "cards").glob("*.yaml")):
+    for path in sorted((ROOT / "anki" / "cards").glob("*.yaml")):
         if path.stem not in slugs:
             fail(f"{path.name}: no unit with this name in build/units.py")
         notes = (yaml.safe_load(path.read_text()) or {}).get("notes", [])

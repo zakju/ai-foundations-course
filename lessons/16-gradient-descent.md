@@ -174,6 +174,6 @@ Yes, the gradient alone is enough. Each step against it lowers the loss by about
 
 - **Exercise (build 3):** [16_gradient_descent.py](../exercises/16_gradient_descent.py)
 - **Problems:** MML ch. 7 end-of-chapter exercises (gradient descent and convexity)
-- **Cards:** [cards/16-gradient-descent.yaml](../cards/16-gradient-descent.yaml)
+- **Cards:** [anki/cards/16-gradient-descent.yaml](../anki/cards/16-gradient-descent.yaml)
 
 **Sources:** MML ch. 5 and 7. Logistic regression is not covered in MML; its loss and gradient follow from units 6 and 15. The hiker, poll and heavy-ball analogies are original illustrations.

@@ -160,6 +160,6 @@ For the system $2x + y = 5$, $x - y = 1$: adding the equations eliminates $y$, g
 
 - **Exercise:** [10_solving_linear_systems.py](../exercises/10_solving_linear_systems.py)
 - **Problems:** MML ch. 2 end-of-chapter exercises on solving systems and inverses
-- **Cards:** [cards/10-solving-linear-systems.yaml](../cards/10-solving-linear-systems.yaml)
+- **Cards:** [anki/cards/10-solving-linear-systems.yaml](../anki/cards/10-solving-linear-systems.yaml)
 
 **Sources:** MML ch. 2 and ch. 4 (Determinant and Trace). The advice against inverting is standard numerical practice.

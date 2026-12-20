@@ -94,7 +94,7 @@ def flashcard_decks():
     """The Anki deck's part and unit subdecks (build/units.py), in deck order, for the Flashcards page."""
     return [{"path": [f"{u.part} {PARTS[u.part]}", f"{n:02d} {u.title}"],
              "lesson": f"lessons/{u.slug}.md",
-             "notes": flashcards.load(ROOT / "cards" / f"{u.slug}.yaml"), "card_dir": ROOT / "cards"}
+             "notes": flashcards.load(ROOT / "anki" / "cards" / f"{u.slug}.yaml"), "card_dir": ROOT / "anki" / "cards"}
             for n, u in UNITS.items()]
 
 

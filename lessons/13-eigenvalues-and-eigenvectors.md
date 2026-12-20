@@ -155,6 +155,6 @@ Stationary means the flow out of "normal" equals the flow back in: $0.1\,\pi_N =
 
 - **Exercise:** [13_eigenvalues_and_eigenvectors.py](../exercises/13_eigenvalues_and_eigenvectors.py)
 - **Problems:** MML ch. 4 end-of-chapter exercises on eigenvalues and diagonalization
-- **Cards:** [cards/13-eigenvalues-and-eigenvectors.yaml](../cards/13-eigenvalues-and-eigenvectors.yaml)
+- **Cards:** [anki/cards/13-eigenvalues-and-eigenvectors.yaml](../anki/cards/13-eigenvalues-and-eigenvectors.yaml)
 
 **Sources:** MML ch. 4. Power iteration, Markov chains and PageRank are standard results.

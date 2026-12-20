@@ -151,6 +151,6 @@ With a flat prior, 3 malicious out of 3 gives Beta(4, 1), and the chance the nex
 
 - **Exercise:** [08_bayesian_inference.py](../exercises/08_bayesian_inference.py)
 - **Problems:** the 18.05 problem sets that go with readings 11–16 and 20
-- **Cards:** [cards/08-bayesian-inference.yaml](../cards/08-bayesian-inference.yaml)
+- **Cards:** [anki/cards/08-bayesian-inference.yaml](../anki/cards/08-bayesian-inference.yaml)
 
 **Sources:** 18.05 readings 11, 12a, 12b, 13a, 14a, 14b, 15a, 15b, 16 and 20. The regularization link is in MML ch. 8 (When Models Meet Data).

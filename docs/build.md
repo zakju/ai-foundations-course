@@ -4,7 +4,7 @@ The scripts in [build/](../build/):
 
 | Script | Does |
 |---|---|
-| `build_deck.py` | Builds `dist/ai-foundations.apkg` from `cards/` |
+| `build_deck.py` | Builds `dist/ai-foundations.apkg` from `anki/cards/` |
 | `make_exercises.py` | Writes the blank `exercises/NN_*.py` files from `exercises/solutions/` |
 | `make_figures.py` | Draws every diagram in `lessons/images/` |
 | `make_site.py` | Assembles the website source in `build/site_src/` for MkDocs (see [Website](#website)) |
@@ -22,7 +22,7 @@ python build/check.py
 
 The lessons and docs are also published as a website, built with [MkDocs](https://www.mkdocs.org/) and the [Material theme](https://squidfunk.github.io/mkdocs-material/) from `mkdocs.yml`. The repository's markdown stays the single source: `build/make_site.py` copies the pages into `build/site_src/`, points links to files the site doesn't include (exercises, cards) at GitHub, and turns the hidden self-check answers into collapsible boxes. `build/site/extra.css` and `build/site/mathjax.js` set the diagram background and the math rendering.
 
-The site's **Flashcards** page shows the same cards as the deck, for review in the browser: `build/flashcards.py` turns the cards in `cards/` into `assets/flashcards.json` (one flashcard per cloze, in the same subdecks and order as the Anki deck), and `build/site/flashcards.js` and `build/site/flashcards.css` run the page. These three files are shared with the other course websites and kept identical in each repository; course-specific settings stay in `build/make_site.py`.
+The site's **Flashcards** page shows the same cards as the deck, for review in the browser: `build/flashcards.py` turns the cards in `anki/cards/` into `assets/flashcards.json` (one flashcard per cloze, in the same subdecks and order as the Anki deck), and `build/site/flashcards.js` and `build/site/flashcards.css` run the page. These three files are shared with the other course websites and kept identical in each repository; course-specific settings stay in `build/make_site.py`.
 
 ```sh
 python build/make_site.py && mkdocs serve    # live preview at http://127.0.0.1:8000
@@ -43,7 +43,7 @@ AI Foundations
 
 Every card is tagged `unit-NN`, `part-N` and its type, and arrives **suspended**; unsuspend a unit when it is reached ([Anki settings](../lessons/README.md#anki-settings)). Math uses Anki's MathJax: `\( … \)` inline, `\[ … \]` displayed.
 
-## Card schema (`cards/NN-<unit>.yaml`, under `notes:`)
+## Card schema (`anki/cards/NN-<unit>.yaml`, under `notes:`)
 
 | Key | Required | Notes |
 |---|---|---|
