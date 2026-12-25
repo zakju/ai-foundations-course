@@ -5,6 +5,8 @@
 Sixteen lessons on the math behind machine learning: probability and statistics, linear algebra and gradients, each practiced in Python. Every lesson starts from a real question and works up to the formula, so the ideas make sense before they are memorized. Three units end in a from-scratch build in NumPy: linear regression, PCA and a logistic-regression classifier.
 
 > **No longer updated (since December 2026).** Errors may remain. If a lesson disagrees with the source it names, the source is right.
+>
+> **Superseded by [Meletria](https://www.meletria.com).** Its math course starts with fractions and is planned to reach the topics of this one, most of which are not online there yet (December 2026). Meletria is an invite-only beta for now; this course stays free to read.
 
 > **A free resource for learners.** This course is free to use, made to help people learn the math that machine learning is built on. Created by zakju using AI: Claude (Anthropic) drafted the lessons, exercises, flashcards and diagrams, which follow the topics of MIT OpenCourseWare and *Mathematics for Machine Learning* in their own words, and zakju chose the subject, the goal and the study method. [AI use](../docs/ai-use.md) gives the details and how to report an error.
 

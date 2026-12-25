@@ -3,6 +3,8 @@
 A self-built course in the math behind machine learning (probability and statistics, linear algebra and gradients), practiced in Python.
 
 > **No longer updated (since December 2026).** Errors may remain. If a lesson disagrees with the source it names, the source is right.
+>
+> **Superseded by [Meletria](https://www.meletria.com).** Its math course starts with fractions and is planned to reach the topics of this one, most of which are not online there yet (December 2026). Meletria is an invite-only beta for now; this course stays free to read.
 
 ## 📖 [Open the course website →](https://zakju.github.io/ai-foundations-course/) <!-- repo-only -->
 
