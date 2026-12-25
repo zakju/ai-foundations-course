@@ -24,25 +24,25 @@ The $\propto$ ("proportional to") means: multiply prior by likelihood, then resc
 
 With a few possible values, a table does everything.
 
-**Example.** A drawer has three coins that look identical: one fair ($p = 0.5$), one biased toward heads ($p = 0.75$), one biased toward tails ($p = 0.25$). You pick one at random and flip it: heads. Which coin is it likely to be?
+**Example.** A batch of emails came through one of three mail servers, but the log doesn't say which. On the clean server 20% of emails are phishing, on the mixed one 50%, on the hijacked one 80%. All three are equally likely. The first email you open is phishing. Which server is it likely to be?
 
-| Hypothesis | Prior | Likelihood of heads | Prior × likelihood | Posterior |
+| Hypothesis | Prior | Likelihood of phishing | Prior × likelihood | Posterior |
 |---|---|---|---|---|
-| fair, $p = 0.5$ | 1/3 | 0.5 | 1/6 | 1/3 |
-| heads-biased, $p = 0.75$ | 1/3 | 0.75 | 1/4 | 1/2 |
-| tails-biased, $p = 0.25$ | 1/3 | 0.25 | 1/12 | 1/6 |
+| clean, $p = 0.2$ | 1/3 | 0.2 | 1/15 | 2/15 |
+| mixed, $p = 0.5$ | 1/3 | 0.5 | 1/6 | 1/3 |
+| hijacked, $p = 0.8$ | 1/3 | 0.8 | 4/15 | 8/15 |
 | **Total** | 1 | | 1/2 | 1 |
 
 **Step by step:**
 
-1. **Prior column:** before flipping, each coin is equally likely.
-2. **Likelihood column:** how likely is heads under each hypothesis?
+1. **Prior column:** before opening anything, each server is equally likely.
+2. **Likelihood column:** how likely is a phishing email under each hypothesis?
 3. **Multiply** across each row.
 4. **Normalize:** add up the product column (1/2) and divide each entry by it.
 
-The heads-biased coin became the favorite, and the tails-biased coin lost ground. Nothing was ruled out; one flip is weak evidence.
+The hijacked server became the favorite, and the clean one lost ground. Nothing was ruled out; one email is weak evidence.
 
-**To update again,** the posterior becomes the new prior. Flip again, get heads again, and the heads-biased coin climbs further. That's learning from data, one step at a time.
+**To update again,** the posterior becomes the new prior. Open another email, find phishing again, and the hijacked server climbs further. That's learning from data, one step at a time.
 
 ## 3. Continuous parameters: the beta distribution
 
@@ -137,13 +137,13 @@ With a flat prior, 3 malicious out of 3 gives Beta(4, 1), and the chance the nex
 ## Self-check
 
 1. Prior Beta(1, 1). An endpoint passes 9 of 10 health checks. Give the posterior and the predicted probability that the next check passes.
-2. In the coin table, a second flip also lands heads. What is the posterior probability of the heads-biased coin now?
+2. In the mail server table, a second email is also phishing. What is the posterior probability of the hijacked server now?
 3. Why does a Beta(50, 50) prior move less than a Beta(1, 1) prior after 10 trials?
 
 <details><summary>Answers</summary>
 
 1. Beta(10, 2). Predictive probability $10/12 \approx 0.83$.
-2. New prior (1/3, 1/2, 1/6) times likelihood (0.5, 0.75, 0.25) gives (1/6, 3/8, 1/24), total 7/12. The heads-biased coin: $(3/8)/(7/12) = 9/14 \approx 0.64$.
+2. New prior (2/15, 1/3, 8/15) times likelihood (0.2, 0.5, 0.8) gives (2/75, 1/6, 32/75), total 31/50. The hijacked server: $(32/75)/(31/50) = 64/93 \approx 0.69$.
 3. It's worth about 98 earlier trials, so 10 new ones barely shift the mean.
 
 </details>

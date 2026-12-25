@@ -2,7 +2,7 @@
 
 This course is partly an experiment in building a study system with AI assistance. To keep that transparent:
 
-- **Lessons, cards, exercises, diagrams, build scripts and docs** were drafted by Claude (Anthropic) from the sources in [sources.md](sources.md). Each lesson names the readings it follows, so any statement can be checked.
+- **Lessons, cards, exercises, diagrams, build scripts and docs** were drafted by Claude (Anthropic). They follow the topics of the sources in [sources.md](sources.md) in their own words. Each lesson names the readings it follows, so any statement can be checked.
 - **Exercises are self-checking:** most checks compare a from-scratch answer with a simulation or a NumPy built-in, and `build/check.py` runs every solution, so a wrong formula in a solution fails loudly.
 - **Decisions** (the subject, the goal, the study method, the pace rules) are the repository owner's.
 - **Results** (scores, study time) are recorded only by the owner.

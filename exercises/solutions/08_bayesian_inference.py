@@ -46,9 +46,9 @@ def predictive_success(a, b):
 
 
 def check():
-    # Three coins: fair, 0.75-heads, 0.25-heads; equal prior; one flip lands heads.
-    post = discrete_update([1 / 3] * 3, [0.5, 0.75, 0.25])
-    assert np.allclose(post, [1 / 3, 1 / 2, 1 / 6])
+    # Three mail servers with 20%, 50% and 80% phishing; equal prior; one email is phishing.
+    post = discrete_update([1 / 3] * 3, [0.2, 0.5, 0.8])
+    assert np.allclose(post, [2 / 15, 1 / 3, 8 / 15])
     a, b = beta_binomial_update(2, 2, 7, 3)
     assert (a, b) == (9, 5)
     assert abs(beta_mean(a, b) - 9 / 14) < 1e-12

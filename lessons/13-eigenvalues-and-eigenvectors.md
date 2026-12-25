@@ -43,17 +43,17 @@ where the **trace** $\operatorname{tr}A$ is the sum of the diagonal.
 
 ### Worked example
 
-$A = \begin{bmatrix}4 & 1\\2 & 3\end{bmatrix}$.
+$A = \begin{bmatrix}3 & 1\\2 & 2\end{bmatrix}$.
 
-1. $\operatorname{tr}A = 7$, $\det A = 12 - 2 = 10$.
-2. $\lambda^2 - 7\lambda + 10 = 0$, which factors as $(\lambda - 5)(\lambda - 2) = 0$. So $\lambda = 5$ and $\lambda = 2$.
-3. For $\lambda = 5$: $A - 5I = \begin{bmatrix}-1 & 1\\2 & -2\end{bmatrix}$. The first row says $-v_1 + v_2 = 0$, so $\mathbf{v} = (1, 1)$.
-4. For $\lambda = 2$: $A - 2I = \begin{bmatrix}2 & 1\\2 & 1\end{bmatrix}$. So $2v_1 + v_2 = 0$, and $\mathbf{v} = (1, -2)$.
+1. $\operatorname{tr}A = 5$, $\det A = 6 - 2 = 4$.
+2. $\lambda^2 - 5\lambda + 4 = 0$, which factors as $(\lambda - 4)(\lambda - 1) = 0$. So $\lambda = 4$ and $\lambda = 1$.
+3. For $\lambda = 4$: $A - 4I = \begin{bmatrix}-1 & 1\\2 & -2\end{bmatrix}$. The first row says $-v_1 + v_2 = 0$, so $\mathbf{v} = (1, 1)$.
+4. For $\lambda = 1$: $A - I = \begin{bmatrix}2 & 1\\2 & 1\end{bmatrix}$. So $2v_1 + v_2 = 0$, and $\mathbf{v} = (1, -2)$.
 
 **Built-in checks, for any square matrix:**
 
-- sum of eigenvalues = trace: $5 + 2 = 7$ ✓
-- product of eigenvalues = determinant: $5 \times 2 = 10$ ✓
+- sum of eigenvalues = trace: $4 + 1 = 5$ ✓
+- product of eigenvalues = determinant: $4 \times 1 = 4$ ✓
 
 A zero eigenvalue therefore means a zero determinant: the matrix is singular.
 

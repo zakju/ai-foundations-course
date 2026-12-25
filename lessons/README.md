@@ -6,7 +6,7 @@ Sixteen lessons on the math behind machine learning: probability and statistics,
 
 > **No longer updated (since December 2026).** Errors may remain. If a lesson disagrees with the source it names, the source is right.
 
-> **A free resource for learners.** This course is free to use, made to help people learn the math that machine learning is built on. Created by zakju using AI: Claude (Anthropic) drafted the lessons, exercises, flashcards and diagrams from MIT OpenCourseWare and *Mathematics for Machine Learning*, and zakju chose the subject, the goal and the study method. [AI use](../docs/ai-use.md) gives the details and how to report an error.
+> **A free resource for learners.** This course is free to use, made to help people learn the math that machine learning is built on. Created by zakju using AI: Claude (Anthropic) drafted the lessons, exercises, flashcards and diagrams, which follow the topics of MIT OpenCourseWare and *Mathematics for Machine Learning* in their own words, and zakju chose the subject, the goal and the study method. [AI use](../docs/ai-use.md) gives the details and how to report an error.
 
 ## How to study
 
