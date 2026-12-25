@@ -2,6 +2,8 @@
 
 A self-built course in the math behind machine learning (probability and statistics, linear algebra and gradients), practiced in Python.
 
+> **No longer updated (since December 2026).** Errors may remain. If a lesson disagrees with the source it names, the source is right.
+
 ## 📖 [Open the course website →](https://zakju.github.io/ai-foundations-course/) <!-- repo-only -->
 
 The website is the easiest way to read the lessons, with rendered math, diagrams, search and dark mode. <!-- repo-only -->
@@ -24,13 +26,13 @@ Read the lesson, practise with its exercise, then review its cards. The study lo
 
 ## Goal and how it's measured
 
-The course prepares for a master's program in AI or cybersecurity, where these subjects are the usual prerequisites.
+The course covers the math that machine learning builds on: probability and statistics, linear algebra and gradients.
 
 Results are recorded in this table as they come in.
 
 | Goal | Measured by | Result |
 |---|---|---|
-| Meet the math prerequisites | Final exam score for each part ([which exams](#final-exams)) | Not recorded |
+| Know the math | Final exam score for each part ([which exams](#final-exams)) | Not recorded |
 | Use the math in code | The three builds pass their checks | Not recorded |
 | Keep it | Anki card retention 3 and 12 months after finishing | Not recorded |
 | Spend time where it pays | Study hours per part, noted here when the part is finished (Anki's stats give the review time) | Not recorded |
@@ -46,10 +48,6 @@ Results are recorded in this table as they come in.
 Each final is taken timed and closed-book once the part's units are done, and marked with the official solutions. Links are in [docs/sources.md](docs/sources.md). Exam files are downloaded to the owner's machine, not into the repository. The score is recorded as a percentage in the table above, so parts can be compared. A target score has not been set yet.
 
 On 2026-12-19 the owner dropped the diagnostic exam before each part (which sorted units into skim or study), the written error log and the missed-problems guide with its repeat rule. Every unit is studied in full.
-
-### GRE
-
-Most of GRE Quant (arithmetic, algebra, data analysis, probability) is covered along the way. If a target program requires the GRE, a free official POWERPREP practice test ([ETS](https://www.ets.org/gre/test-takers/general-test/prepare/test-structure.html)) shows what is left.
 
 ## Setup
 

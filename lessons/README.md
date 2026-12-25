@@ -4,6 +4,8 @@
 
 Sixteen lessons on the math behind machine learning: probability and statistics, linear algebra and gradients, each practiced in Python. Every lesson starts from a real question and works up to the formula, so the ideas make sense before they are memorized. Three units end in a from-scratch build in NumPy: linear regression, PCA and a logistic-regression classifier.
 
+> **No longer updated (since December 2026).** Errors may remain. If a lesson disagrees with the source it names, the source is right.
+
 > **A free resource for learners.** This course is free to use, made to help people learn the math that machine learning is built on. Created by zakju using AI: Claude (Anthropic) drafted the lessons, exercises, flashcards and diagrams from MIT OpenCourseWare and *Mathematics for Machine Learning*, and zakju chose the subject, the goal and the study method. [AI use](../docs/ai-use.md) gives the details and how to report an error.
 
 ## How to study
@@ -14,7 +16,7 @@ Sixteen lessons on the math behind machine learning: probability and statistics,
 
 When a part's units are done, take its [final exam](../README.md#final-exams).
 
-**Pace** changes with available time and priority, so the course has no calendar. In active weeks, work through units (roughly 2–4 hours each). In busy weeks, do Anki reviews only (about 5–15 minutes a day), so nothing learned is lost while school comes first.
+**Pace** changes with available time and priority, so the course has no calendar. In active weeks, work through units (roughly 2–4 hours each). In busy weeks, do Anki reviews only (about 5–15 minutes a day), so nothing learned is lost.
 
 ### Anki settings
 
@@ -22,7 +24,7 @@ The deck is split into the three parts, and each part into its units. A unit's c
 
 - New cards/day: 20 (a unit has 6–10 cards, so they all arrive the day the unit is unsuspended)
 - Maximum reviews/day: 9999 (never let reviews pile up)
-- FSRS on, desired retention **0.90**. The goal is to keep the material for a master's program, not to pass one exam.
+- FSRS on, desired retention **0.90**. The goal is to keep the material, not to pass one exam.
 - To unsuspend a unit: in the browser, search `tag:unit-03` (for unit 3), select all, *Toggle Suspend*.
 
 ## Part 1: Probability and statistics
